@@ -590,6 +590,10 @@ importers:
         specifier: ^4.1.10
         version: 4.1.11(@types/node@24.12.2)(@vitest/browser-playwright@4.1.11)(@vitest/coverage-v8@4.1.11)(@vitest/ui@4.1.11)(vite@6.4.3(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.12)(yaml@2.9.0))
 
+  packages/prose-qti/item-roundtrip: {}
+
+  packages/prose-qti/qti3-item-import: {}
+
   packages/prose-qti/src/core: {}
 
   packages/prose-qti/src/interfaces: {}

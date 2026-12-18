@@ -1,0 +1,242 @@
+/* Infinite-canvas page chrome. QTI element styling comes from app.css's theme imports. */
+
+body.canvas-page {
+  overflow: hidden;
+  height: 100vh;
+}
+
+qti-canvas {
+  display: block;
+  height: 100vh;
+}
+
+qti-canvas .viewport {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background-color: #f4f5f7;
+  background-image: radial-gradient(circle, #c3c8d0 1px, transparent 1px);
+  touch-action: none;
+  user-select: none;
+}
+
+qti-canvas .viewport[data-tool='hand'],
+qti-canvas .viewport[data-space='true'] {
+  cursor: grab;
+}
+qti-canvas .viewport[data-tool='draw'],
+qti-canvas .viewport[data-tool='note'] {
+  cursor: crosshair;
+}
+qti-canvas .viewport[data-tool='erase'] {
+  cursor: cell;
+}
+
+/* Frames only take pointer events while selecting, so every other tool can act on the board beneath them. */
+qti-canvas .viewport:not([data-tool='select']) .frame,
+qti-canvas .viewport[data-space='true'] .frame {
+  pointer-events: none;
+}
+
+qti-canvas .world {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+qti-canvas .frame {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+  user-select: text;
+}
+
+qti-canvas .frame[data-selected='true'] {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+qti-canvas .frame-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-muted);
+  border-radius: 8px 8px 0 0;
+  font-size: 0.75rem;
+  color: #57606a;
+  cursor: grab;
+  user-select: none;
+}
+
+qti-canvas .frame-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+qti-canvas .frame-bar button,
+qti-canvas .toolbar button,
+qti-canvas .toolbar select {
+  font: inherit;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  padding: 0.125rem 0.375rem;
+  cursor: pointer;
+}
+
+qti-canvas .frame-bar button:hover,
+qti-canvas .toolbar button:hover {
+  background: rgb(0 0 0 / 0.07);
+}
+
+qti-canvas .frame-body {
+  padding: 0.75rem 1rem 1rem;
+}
+
+qti-canvas .frame-body .ProseMirror {
+  outline: none;
+}
+
+qti-canvas .frame.note {
+  background: var(--note, #fff3a3);
+  border-color: rgb(0 0 0 / 0.12);
+}
+
+qti-canvas .frame.note .frame-bar {
+  background: rgb(0 0 0 / 0.05);
+}
+
+qti-canvas .note-text {
+  flex: 1;
+  min-height: 0;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+qti-canvas .resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 55%, rgb(0 0 0 / 0.3) 55% 65%, transparent 65% 75%, rgb(0 0 0 / 0.3) 75% 85%, transparent 85%);
+}
+
+qti-canvas .ink {
+  position: absolute;
+  inset: 0 auto auto 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+qti-canvas .ink path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+qti-canvas .viewport[data-tool='erase'] .ink path {
+  pointer-events: stroke;
+  stroke-width: 12px;
+}
+
+qti-canvas .toolbar {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.375rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+  font-size: 0.875rem;
+  user-select: none;
+  z-index: 100000;
+}
+
+qti-canvas .toolbar .tool {
+  min-width: 2rem;
+  font-size: 1rem;
+}
+
+qti-canvas .toolbar [aria-pressed='true'] {
+  background: var(--accent);
+  color: #fff;
+}
+
+qti-canvas .toolbar .sep {
+  width: 1px;
+  align-self: stretch;
+  margin: 0 0.25rem;
+  background: var(--border);
+}
+
+qti-canvas .toolbar select {
+  border-color: var(--border);
+}
+
+qti-canvas .zoom-label {
+  min-width: 3.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+qti-canvas .swatches {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0 0.25rem;
+}
+
+qti-canvas .swatch {
+  width: 1rem;
+  height: 1rem;
+  padding: 0 !important;
+  border: 1px solid rgb(0 0 0 / 0.3) !important;
+  border-radius: 50% !important;
+}
+
+qti-canvas .toolbar .swatch[aria-pressed='true'] {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Attributes drawer for the focused item editor. */
+#canvas-attributes {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  width: 280px;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+  padding: 0.75rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+  font-size: 0.8125rem;
+  z-index: 100000;
+}
+
+#canvas-attributes:empty {
+  display: none;
+}

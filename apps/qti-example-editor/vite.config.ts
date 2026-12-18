@@ -16,6 +16,12 @@ export default defineConfig({
   publicDir,
   build: {
     target: 'esnext',
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        canvas: fileURLToPath(new URL('./canvas.html', import.meta.url)),
+      },
+    },
   },
   resolve: {
     alias: [
