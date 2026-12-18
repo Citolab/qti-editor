@@ -272,7 +272,7 @@
     },
     {
       "tagName": "qti-order-interaction",
-      "description": "The drop slots are sized from the chips they will hold, by the SAME mixin the runtime uses. `DropzoneAutoSizeMixin` measures the widest and tallest `qti-simple-choice` and publishes `--qti-dropzone-min-width` / `--qti-dropzone-min-height`; upstream's stylesheet, already imported here as `externalStyles`, reads them on `[part~='drop']`. Nothing in this file knows the numbers. The selectors differ from the mixin's defaults because the editor's markup does: the drops are `<drop-list part=\"drop\">` in this shadow root, and the drag container is a `<div part=\"drags\">` rather than upstream's `<slot part=\"drags\">`.",
+      "description": "The drop slots are sized from the chips they will hold, by the SAME mixin the runtime uses. `DropzoneAutoSizeMixin` measures the widest and tallest `qti-simple-choice` and publishes `--qti-dropzone-min-width` / `--qti-dropzone-min-height`; upstream's stylesheet, already imported here as `externalStyles`, reads them on `[part~='drop']`. Nothing in this file knows the numbers. The selectors differ from the mixin's defaults because the editor's markup does: the drops are `<drop-list part=\"drop\">` in this shadow root rather than upstream's `<div part=\"drop\">`; the bank is the same `<slot part=\"bank\">` as upstream's.",
       "module": "packages/prose-qti/src/components/order/components/qti-order-interaction/qti-order-interaction.js",
       "attributes": [
         {

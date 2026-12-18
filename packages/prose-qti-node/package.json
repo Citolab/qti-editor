@@ -1,6 +1,6 @@
 {
   "name": "@citolab/prose-qti-node",
-  "version": "1.2.0",
+  "version": "2.0.0-next.0",
   "description": "QTI 3.0 <-> ProseMirror conversion for plain Node. No browser, no web components.",
   "license": "GPL-3.0-only",
   "type": "module",

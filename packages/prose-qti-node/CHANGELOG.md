@@ -1,5 +1,15 @@
 # @citolab/prose-qti-node
 
+## 2.0.0-next.0
+
+### Major Changes
+
+- [#123](https://github.com/Citolab/qti-editor/pull/123) [`dff912e`](https://github.com/Citolab/qti-editor/commit/dff912e60a85d590fe53e58a8b51dfd752e9ba7b) Thanks [@herrKlein](https://github.com/herrKlein)! - From 2.0, `@citolab/prose-qti`, `@citolab/prose-extensions` and `@citolab/prose-qti-node` share one version: every release moves all three to the same number. This package goes to 2.0.0 to join them; it has no breaking change of its own. Install the same version of each.
+
+### Patch Changes
+
+- [#123](https://github.com/Citolab/qti-editor/pull/123) [`dff912e`](https://github.com/Citolab/qti-editor/commit/dff912e60a85d590fe53e58a8b51dfd752e9ba7b) Thanks [@herrKlein](https://github.com/herrKlein)! - Rebundled with `@qti-components/transformers` 2.0.0-next.9 (qti-components 10). The conversion output is unchanged: all 17 regression items roundtrip through `qti3ToPm` → `pmToQti3` to the same XML as before.
+
 ## 1.2.0
 
 ### Minor Changes
