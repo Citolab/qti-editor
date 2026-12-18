@@ -33,8 +33,15 @@ Keep private:
 
 - Versioning is **Changesets**-driven, matching `qti-components`. A PR that changes published
   behaviour carries a changeset (`pnpm run changeset`) declaring the affected packages and bump
-  level; those markdown files accumulate under `.changeset/` on `main`.
-- **Nothing publishes on merge.** Releasing is a deliberate act: run the
+  level; those markdown files accumulate under `.changeset/` on its lane (`main` or `next`, see
+  AGENTS.md → Lanes).
+- **`next` publishes by itself.** It is in changesets pre mode (`.changeset/pre.json`, tag `next`):
+  after every push to `next` whose CI passed, `release.yml` versions the pending changesets as
+  prereleases (`2.0.0-next.N`), publishes them under the npm `next` dist-tag, and moves the consumed
+  changesets into `.changeset/pre/`. `tools/changesets/check-release-lane.mjs` refuses a stable
+  release from any branch but `main` and a prerelease from `main`; `tools/publish-if-needed.mjs`
+  reads the tag from `pre.json` and refuses a prerelease version outside pre mode.
+- **On `main`, nothing publishes on merge.** Releasing is a deliberate act: run the
   `Manual: release and publish packages (changesets)` workflow
   (`.github/workflows/release.yml`) from the Actions tab when the accumulated set is worth a
   release. It takes a `branch` (default `main`) and a `dry_run` flag; a dry run prints
@@ -59,6 +66,9 @@ Keep private:
   resynced all three to their published versions; keeping them accurate now matters, because
   Changesets computes the next version from the manifest and an already-published result is
   silently skipped rather than failing.
+- CI fails a pull request that adds a file under `.changeset/pre/` that the release bot did not put
+  there (`tools/changesets/check-changeset-pre-dir.mjs`): a changeset placed there counts as already
+  released and never bumps a version.
 - CI runs an **advisory** `changeset-check` job on pull requests. It reports whether a changeset is
   present but never fails: a PR touching no published behaviour legitimately has none, and blocking
   would only train people to add empty ones.
