@@ -13,8 +13,9 @@ qti-components' `plans/ROADMAP.md`). Updated 2026-12-18.
    preview where an author points at an element, annotates it, and the AI updates the item.
 2. **Editor probes** ([roadmap-editor-probes.md](roadmap-editor-probes.md)): small stories, one per
    element or attribute, each with a real-event test, so we know what ProseMirror does with every
-   piece of QTI. Start with the simple marks (P0 → P1), then a view that paints what the schema
-   drops (P2).
+   piece of QTI. Start with the simple marks (P0 → P1). Every verdict goes into one deterministic
+   manifest (`coverage.json`), from which a script generates the gap stylesheets (P2: what the
+   schema drops, and what it keeps but an author cannot edit) and the coverage report (P3).
 
 **Later**
 

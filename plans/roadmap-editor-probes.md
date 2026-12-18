@@ -33,6 +33,10 @@ real-event test per story that edits it. Start with the simple marks.
    views: the **source** (the input HTML, rendered, with the elements `findUnrepresentableElements`
    reports painted) next to the **editor** (what survived). `@citolab/prose-extensions/schema-gaps`
    already finds them; the probe only shows them (P2).
+   What the schema _did_ keep but an author cannot create or edit (most marks since #89/#92:
+   `abbr`, `dfn`, `bdo`, … — see `plans/authoring-ui-for-kept-content.md` → Inventory) _is_ in the
+   editor DOM, so a stylesheet can paint that in the editor itself. Both stylesheets are generated
+   from one manifest (P0), not written by hand.
 3. **A non-editable island (`contenteditable=false`) for what we do not support is a schema
    change, not a stylesheet.** ProseMirror's version of it is an `atom` node (inline or block) with
    a NodeView that holds the original markup and renders it inert. That keeps the item lossless
@@ -73,6 +77,32 @@ flowchart LR
 - [ ] A verdict per probe, one of: **kept** (round-trips byte-equal), **changed** (round-trips with
       a difference, named), **unwrapped** (the element is gone, its text stays), **dropped** (text
       gone too). The verdicts together are the coverage table (P3).
+- [ ] **One deterministic manifest** that collects every verdict:
+      `apps/e2e/stories/probes/__file_snapshots__/coverage.json`, one entry per element or
+      attribute, sorted by family then tag, no timestamps, so a regenerated file only differs when a
+      verdict does. The probe tests write it (as a file snapshot: a changed verdict fails the test
+      until the snapshot is updated, and the diff shows in review). Shape per entry:
+
+      ```json
+      {
+        "family": "marks",
+        "tag": "abbr",
+        "attrs": ["title"],
+        "xsd": true,
+        "verdict": "kept",
+        "change": null,
+        "create": false,
+        "edit": false,
+        "remove": "clear-formatting",
+        "pmName": "abbr",
+        "probe": "marks.probe.stories.ts#Abbr"
+      }
+      ```
+
+      `verdict` and `change` come from the round trip; `create`, `edit` and `remove` from the real-event
+      test (a command or menu entry exists and works / the attributes can be changed / how it goes
+      away); `pmName` is the mark or node it became, `null` when unwrapped or dropped. The manifest
+      is the only input of the gap stylesheets (P2) and the coverage report (P3).
 - [ ] No `play` functions, no synthetic events (`AGENTS.md`). Queries through
       `shadow-dom-testing-library` or text, not `part`.
 
@@ -99,12 +129,22 @@ Findings that are bugs go to `docs/testing-findings.md`, as the regression suite
 
 ### P2 — the gap view
 
-- [ ] A dev-only stylesheet `apps/e2e/stories/probes/gaps.css` that paints, in the **source**
-      pane, every element `findUnrepresentableElements` reports (a wavy underline and an outline,
-      the tag name in a `::before` badge), and in the **editor** pane every node or mark the probe
-      marks as "changed". The editor pane cannot show "unwrapped" or "dropped": that is what the
-      source pane is for.
-- [ ] Not shipped: it lives with the stories, as `dropped-content.css` does. A host's notice stays
+- [ ] A script `apps/e2e/scripts/probe-gaps-css.ts` (a `pnpm` script, run after the probes) that
+      generates two dev-only stylesheets from `coverage.json`, never by hand:
+  - `gaps.source.css` for the **source** pane: every tag with verdict `unwrapped` or `dropped`
+    (a red wavy underline and an outline, the tag name in a `::before` badge). At runtime the pane
+    also paints whatever `findUnrepresentableElements` reports for that item, so an element the
+    manifest does not know yet still shows.
+  - `gaps.editor.css` for the **editor** pane: every tag with verdict `kept` or `changed` but
+    `create: false` or `edit: false` (an amber dotted underline, the tag and "not editable" /
+    "not creatable" in a badge on hover), scoped to `.ProseMirror` so nothing leaks. The editor
+    pane cannot show "unwrapped" or "dropped": that is what the source pane is for.
+  - Deterministic output (sorted selectors, one rule per verdict class), committed, so a verdict
+    change shows as a CSS diff too. A check in CI regenerates and fails on a difference.
+- [ ] The editor stylesheet also works outside the probes: the example app
+      (`apps/qti-example-editor`) can load it behind a dev toggle, so an author sees on a real item
+      which marks they cannot edit yet. Still not shipped in a package.
+- [ ] Not shipped: the script and both stylesheets live with the stories, as `dropped-content.css` does. A host's notice stays
       the host's (`schema-gaps` ships no renderer, `docs/architecture.md`).
 - [ ] One "kitchen sink" probe per family that holds every element at once, so the painted source
       shows the whole family's state on one screen.
@@ -116,9 +156,11 @@ Findings that are bugs go to `docs/testing-findings.md`, as the regression suite
       attributes (`id`, `class`, `lang`, `dir`, `data-*`, `aria-*`), and the QTI content elements
       (`qti-rubric-block`, `qti-printed-variable`, `qti-feedback-inline`/`-block`,
       `qti-template-inline`/`-block`, `qti-stimulus-body` placeholder).
-- [ ] A coverage table generated from the snapshots (`docs/probe-coverage.md` or a page on the
-      site): element × verdict × "can be created" × "can be edited". It feeds the inventory of
-      `plans/authoring-ui-for-kept-content.md`.
+- [ ] A coverage report generated from `coverage.json` by the same kind of script
+      (`docs/probe-coverage.md` or a page on the site): element × verdict × "can be created" ×
+      "can be edited" × "removed by", grouped by family, with a count per verdict at the top. It
+      replaces the hand-kept inventory of `plans/authoring-ui-for-kept-content.md`, which then
+      links to it; every entry with `create: false` or `edit: false` is a line of work there.
 
 ### P4 — unsupported content as a non-editable island (idea; decide first)
 
