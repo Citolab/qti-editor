@@ -173,7 +173,7 @@ export class QtiGapMatchInteractionEdit extends DropzoneAutoSizeMixin(
   /**
    * The drops, not the host. A gap is a light-DOM `qti-gap` assigned to `slot[part='drops']`, so the
    * slot is its parent in the flat tree and the reservation reaches it by inheritance. The chips are
-   * covered separately — `applyDropzoneAutoSizing` publishes on `slot[part='drags']` too — which is
+   * covered separately — `applyDropzoneAutoSizing` publishes on `slot[part~='bank']` too — which is
    * what lets this stay entirely inside the shadow root. Writing on the host instead would put a
    * `style` attribute on a ProseMirror node, and PM's DOMObserver watches attributes.
    */
@@ -368,7 +368,7 @@ export class QtiGapMatchInteractionEdit extends DropzoneAutoSizeMixin(
   override render() {
     return html`
       <slot name="prompt"></slot>
-      <slot part="drags" name="drags"></slot>
+      <slot part="bank" name="drags"></slot>
       <slot part="drops"></slot>
     `;
   }

@@ -16,8 +16,8 @@ import type { CorrectionLink, CorrectionRole } from '../../../shared';
  * here as `externalStyles`, reads them on `[part~='drop']`. Nothing in this file knows the numbers.
  *
  * The selectors differ from the mixin's defaults because the editor's markup does: the drops are
- * `<drop-list part="drop">` in this shadow root, and the drag container is a `<div part="drags">`
- * rather than upstream's `<slot part="drags">`.
+ * `<drop-list part="drop">` in this shadow root rather than upstream's `<div part="drop">`; the bank
+ * is the same `<slot part="bank">` as upstream's.
  *
  * @customElement qti-order-interaction
  * @attr {string} response-identifier - Required. Identifier of the response variable this
@@ -39,7 +39,7 @@ export class QtiOrderInteractionEdit extends DropzoneAutoSizeMixin(
   Interaction,
   'qti-simple-choice',
   '[part~="drop"]',
-  '[part="drags"]'
+  '[part~="bank"]'
 ) {
   static override styles = styles;
 
@@ -381,7 +381,7 @@ export class QtiOrderInteractionEdit extends DropzoneAutoSizeMixin(
     return html`
       <slot name="prompt"></slot>
       <div part="container">
-        <slot part="drags" @slotchange=${this._onSlotChange}></slot>
+        <slot part="bank" @slotchange=${this._onSlotChange}></slot>
         <div part="drops">${this._renderSlots()}</div>
       </div>
     `;

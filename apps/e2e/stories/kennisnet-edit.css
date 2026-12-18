@@ -20,7 +20,7 @@
 
 :root {
   /* Ring on a picked drag source: Kennisnet purple instead of the generic blue. */
-  --qti-edit-selected-outline-color: var(--qti-primary);
+  --qti-edit-selected-outline-color: var(--qc-color-primary);
 
   /* The Kennisnet items are Dutch, so the authoring placeholder is too. This is why the
      placeholder is a variable and not a literal in core-css.css — content strings need

@@ -23,30 +23,34 @@ overrides:
 # prereleases landed on npm on 2026-09-01 (base/theme/interactions-core and the four
 # interactions that went 2.0.0).
 #
+# qti-components 10: the `next` dist-tag (umbrella 10.0.0-next.92), pinned EXACTLY. A caret on a
+# prerelease (`^3.0.0-next.34`) floats to any later `next.N`, and a `next` may break. Bump them
+# together, by hand, until 10.0 is stable; then go back to caret ranges.
+#
 # Consumers write `"@qti-components/theme": "catalog:"`. Bumping is now one edit to this file
 # instead of twenty pins across seven package.json files.
 #
 # Nothing downstream sees `catalog:` - pnpm substitutes the concrete spec at pack/publish time,
 # so the published @citolab/prose-qti manifest carries these ranges. A consumer does not need pnpm.
 catalog:
-  '@citolab/qti-components': '^9.1.0'
-  '@qti-components/associate-interaction': '^1.1.6'
-  '@qti-components/base': '^2.2.0'
-  '@qti-components/choice-interaction': '^1.1.5'
-  '@qti-components/elements': '^1.7.0'
-  '@qti-components/extended-text-interaction': '^1.1.5'
-  '@qti-components/gap-match-interaction': '^1.2.0'
-  '@qti-components/hottext-interaction': '^1.2.0'
-  '@qti-components/inline-choice-interaction': '^2.0.1'
-  '@qti-components/interactions-core': '^2.1.2'
-  '@qti-components/item': '^1.4.4'
-  '@qti-components/match-interaction': '^2.0.0'
-  '@qti-components/order-interaction': '^2.0.0'
-  '@qti-components/processing': '^1.5.0'
-  '@qti-components/select-point-interaction': '^1.1.5'
-  '@qti-components/text-entry-interaction': '^1.1.6'
-  '@qti-components/theme': '^2.2.0'
-  '@qti-components/transformers': '^1.7.2'
+  '@citolab/qti-components': '10.0.0-next.92'
+  '@qti-components/associate-interaction': '2.0.0-next.10'
+  '@qti-components/base': '3.0.0-next.35'
+  '@qti-components/choice-interaction': '2.0.0-next.9'
+  '@qti-components/elements': '2.0.0-next.23'
+  '@qti-components/extended-text-interaction': '2.0.0-next.10'
+  '@qti-components/gap-match-interaction': '2.0.0-next.9'
+  '@qti-components/hottext-interaction': '2.0.0-next.7'
+  '@qti-components/inline-choice-interaction': '3.0.0-next.10'
+  '@qti-components/interactions-core': '3.0.0-next.17'
+  '@qti-components/item': '2.0.0-next.19'
+  '@qti-components/match-interaction': '3.0.0-next.10'
+  '@qti-components/order-interaction': '3.0.0-next.12'
+  '@qti-components/processing': '2.0.0-next.16'
+  '@qti-components/select-point-interaction': '2.0.0-next.8'
+  '@qti-components/text-entry-interaction': '2.0.0-next.11'
+  '@qti-components/theme': '3.0.0-next.14'
+  '@qti-components/transformers': '2.0.0-next.9'
 
 # Dependencies whose install scripts may run. The cem CLI ships as a platform binary and needs
 # its postinstall; the rest match qti-components.
@@ -55,3 +59,10 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+
+# pnpm 11 refuses a version younger than a day (minimumReleaseAge). qti-components publishes its
+# `next` prereleases several times a day and the editor follows them exactly, so Citolab's own
+# qti-components packages are exempt by name; every other dependency keeps the gate.
+minimumReleaseAgeExclude:
+  - '@citolab/qti-components'
+  - '@qti-components/*'

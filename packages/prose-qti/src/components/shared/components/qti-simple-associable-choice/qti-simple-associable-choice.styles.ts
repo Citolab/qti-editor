@@ -14,9 +14,9 @@ const styles: CSSResultGroup = [
   css`
     /*
      * No flex-direction here. Upstream's :host is a row (grip beside label) and it switches to a
-     * column only for drop targets, via :host([qti-droppable]) / :host(:state(droppable)).
+     * column only for drop targets, via :host(:state(drop)).
      * Forcing column on every choice stacked the grip icon above the label on the source chips.
-     * The interaction opts targets in with the "droppable" state — see match-drag-drop.ts.
+     * The interaction opts targets in with the "drop" state — see match-drag-drop.ts.
      */
     :host {
       /* Runtime sets user-select:none for dragging; the editor needs to keep
@@ -40,7 +40,7 @@ const styles: CSSResultGroup = [
     }
 
     /* No centring here either — upstream centres a target's drop region under
-       :host([qti-droppable]) / :host(:state(droppable)). */
+       :host(:state(drop)). */
     [part='drop'] {
       display: flex;
       flex-wrap: wrap;

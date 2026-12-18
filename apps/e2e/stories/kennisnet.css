@@ -1,44 +1,70 @@
-@layer qti-components.global {
-  :root,
-  :host {
-    --qti-primary: #581d70;
-    --qti-success: #2b830e;
-    --qti-warning: #ffa700;
-    --qti-error: #df0000;
-    --qti-info: #007ac3;
+/*
+ * The Kennisnet look, as qti-components 10 tier-1 tokens (CONTRACT.md §8).
+ *
+ * Copied from the `[data-qti-theme='kennisnet']` preset in qti-components' `.storybook/themes.css`
+ * (the presets are Storybook-only there, not published with @qti-components/theme), so the editor's
+ * regression stories and qti-components' Testing/Regression stories paint the same brand. Keep the
+ * two in step: copy the preset again when it changes there. On `:root` here, as these stories set no
+ * `data-qti-theme`. Unlayered, as CONTRACT §11 asks of a host's overrides.
+ */
+:root {
+  color-scheme: light;
 
-    --qti-spacing: 0.5rem;
-    --qti-border-thickness: 1px;
-    --qti-border-radius: 0.3rem;
-    --qti-fg: #3e144e;
-  }
-}
+  /* Surface */
+  --qc-color-base-100: oklch(100% 0 none); /* the page and every field */
+  --qc-color-base-content: oklch(28.82% 0.1066 315.18); /* text on it */
+  --qc-color-border: var(--qc-color-primary); /* every edge in the brand colour */
 
-@layer qti-components.interactions.brand {
-  :state(drag),
-  [data-drag-clone],
-  qti-gap::part(drag),
-  qti-simple-associable-choice::part(drag) {
-    --drag-background-color: var(--qti-primary);
-    --drag-color: var(--qti-primary-fg);
-    --drag-box-shadow: 0 3px color-mix(in srgb, var(--qti-primary) 50%, transparent);
-    --drag-border-color: transparent;
-  }
+  /* Brand */
+  --qc-color-primary: oklch(36.34% 0.1411 314.28); /* #581d70 */
+  --qc-color-primary-content: oklch(100% 0 none);
+  --qc-color-neutral: oklch(17.76% 0 none); /* the filled button (Next) */
+  --qc-color-neutral-content: oklch(100% 0 none);
+  --qc-color-focus: oklch(60% 0.15 250); /* the focus ring: the default theme's mid blue, not the brand colour */
 
-  /*
-   * Order's chips are deliberately absent from the list above: they take the brand's primary fill
-   * like every other chip. A white/bordered treatment for order alone used to sit here and was
-   * removed rather than left commented out — the selector list is the statement of which chips the
-   * brand paints, and a commented exception reads as an open question forever.
-   */
-}
+  /* Chips: primary fill, white text, no edge, a 3px lift in the brand colour; the handle is Kennisnet's six dots (Font Awesome's grip-vertical, once the theme's default) */
+  --qc-color-chip: var(--qc-color-primary);
+  --qc-color-chip-content: var(--qc-color-primary-content);
+  --qc-color-chip-border: transparent;
+  --qc-color-drag-icon: currentColor; /* the handle's colour */
+  --qc-icon-drag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Ccircle cx='3' cy='3' r='1.4'/%3E%3Ccircle cx='7' cy='3' r='1.4'/%3E%3Ccircle cx='3' cy='8' r='1.4'/%3E%3Ccircle cx='7' cy='8' r='1.4'/%3E%3Ccircle cx='3' cy='13' r='1.4'/%3E%3Ccircle cx='7' cy='13' r='1.4'/%3E%3C/svg%3E"); /* six dots, a mask */
+  --qc-size-drag-icon: 0.75em; /* this two-column icon keeps the box the theme's one-column default no longer needs */
+  --qc-shadow-chip: 0 3px color-mix(in oklab, var(--qc-color-primary) 50%, transparent); /* at rest */
+  /* An order interaction's placed chip gets its own look: internal names, set only by our presets */
+  --qti-order-placed-fill: oklch(100% 0 none);
+  --qti-order-placed-color: var(--qc-color-base-content);
+  --qti-order-placed-border-color: var(--qc-color-border);
 
-@layer qti-components.interactions.states {
-  :state(placeholder) {
-    --drag-background-color: var(--qti-placeholder-bg);
-    --drag-border-color: transparent;
-    --drag-box-shadow: inset var(--qti-placeholder-shadow);
-  }
+  /* States: the answer key, correct, partially correct (and validation), incorrect */
+  --qc-color-info: oklch(56.14% 0.1437 245.8);
+  --qc-color-success: oklch(53.64% 0.166 139.96);
+  --qc-color-warning: oklch(79.62% 0.1708 71.71);
+  --qc-color-error: oklch(56.75% 0.2329 29.23);
+
+  /* The select-point marker */
+  --qc-icon-marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath d='M172.268 501.67C26.97 291.031 0 269.413 0 192 0 85.961 85.961 0 192 0s192 85.961 192 192c0 77.413-26.97 99.031-172.268 309.67-9.535 13.774-29.93 13.773-39.464 0zM192 272c44.183 0 80-35.817 80-80s-35.817-80-80-80-80 35.817-80 80 35.817 80 80 80z'/%3E%3C/svg%3E"); /* a pin */
+  --qc-marker-anchor: -100%; /* a pin stands on the point; -50% centres a ring or a star on it */
+
+  /* Shape */
+  --qc-radius-field: 0.3rem; /* fields, chips, cells */
+  --qc-radius-selector: var(--qc-radius-field); /* checkboxes, the chip's corner */
+  --qc-radius-box: var(--qc-radius-field); /* wells, menus, messages */
+  --qc-border-width: 1px;
+  --qc-border-style: solid;
+
+  /* Size */
+  --qc-spacing: 0.5rem; /* every padding and gap is a multiple of it */
+  --qc-size-selector: 0.25em; /* a radio or checkbox is 4× this */
+  --qc-size-field: 0.125rem; /* an inline field's vertical padding */
+
+  /* Type */
+  --qc-font-family: inherit; /* reading text; inherit = the page's font */
+  --qc-font-family-heading: inherit; /* h1–h6 in an item; inherit = the reading font */
+  --qc-line-height: 1.5; /* text fields */
+
+  /* Feel */
+  --qc-depth: 1; /* 0 flat, 1 lifted chips */
+  --qc-motion: 1; /* 1 normal, 0.5 slow, 0 none */
 }
 
 /*
@@ -48,12 +74,10 @@
  * win over item.css without having to pick a layer position.
  *
  * `--regression-item-width` is the shared measure. The item renders at exactly this width in BOTH
- * repos so a qti-components story and a qti-editor story can be compared side by side. This file is
- * kept byte-identical in qti-components/apps/e2e/stories/kennisnet.css and
- * qti-editor/apps/e2e/stories/kennisnet.css — change the value in both or the comparison is void.
+ * repos so a qti-components story and a qti-editor story can be compared side by side: it must equal
+ * `--regression-item-width` in qti-components' `apps/e2e/stories/regression-layout.css`.
  *
- * `.regression-layout` is only used by qti-editor (qti-components has no attributes panel); it is
- * defined here anyway so the two files stay identical.
+ * `.regression-layout` holds the item and the attributes panel; qti-components has no panel.
  */
 :root {
   --regression-item-width: 800px;

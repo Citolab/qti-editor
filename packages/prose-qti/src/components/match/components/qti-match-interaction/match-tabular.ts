@@ -50,19 +50,19 @@ export const tabularStyles = css`
     grid-template-columns: minmax(min-content, max-content) repeat(var(--qti-match-cols, 1), auto);
     grid-template-rows: auto repeat(var(--qti-match-rows, 1), auto);
   }
-  :host(.qti-match-tabular) [part='cols-wrap'] {
+  :host(.qti-match-tabular) [part~='columns'] {
     grid-column: 2 / -1;
     grid-row: 1;
     display: grid;
     grid-template-columns: subgrid;
   }
-  :host(.qti-match-tabular) [part='rows-wrap'] {
+  :host(.qti-match-tabular) [part~='rows'] {
     grid-column: 1;
     grid-row: 2 / -1;
     display: grid;
     grid-template-rows: subgrid;
   }
-  :host(.qti-match-tabular) [part='checkbox-grid'] {
+  :host(.qti-match-tabular) [part~='cells'] {
     grid-column: 2 / -1;
     grid-row: 2 / -1;
     display: grid;
@@ -216,9 +216,9 @@ export class TabularController implements ReactiveController {
         @mousedown=${stopEvent}
       >
         <div part="corner">${firstColumnHeader}</div>
-        <div part="cols-wrap"><slot name="match-cols"></slot></div>
-        <div part="rows-wrap"><slot name="match-rows"></slot></div>
-        <div part="checkbox-grid">
+        <div part="columns"><slot name="match-cols" part="column-header"></slot></div>
+        <div part="rows"><slot name="match-rows" part="row-header"></slot></div>
+        <div part="cells">
           ${rows === 0 || cols === 0
             ? html``
             : this.sourceChoices.flatMap((source, r) =>
@@ -244,7 +244,7 @@ export class TabularController implements ReactiveController {
       const controlMarkPart = `control-mark ${type} ${checkedToken}`.trim();
       return html`
         <label
-          part="input-cell"
+          part="cell"
           style="grid-column: ${c + 1}; grid-row: ${r + 1}; display: flex; align-items: center; justify-content: center; cursor: pointer;"
         >
           <input

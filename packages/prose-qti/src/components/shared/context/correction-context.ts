@@ -50,7 +50,7 @@ export type CorrectionRole = 'drag' | 'drop';
  * `chips` — drags look like chips and a drop paints the ones linked into it. `matrix` — the links
  * are a grid of ticks and the choices are its row and column headings.
  *
- * Published because `:state(drag)` and `:state(droppable)` are *presentation* in this codebase, not
+ * Published because `:state(chip)` and `:state(drop)` are *presentation* in this codebase, not
  * semantics: qti-theme keys a chip's whole look off them, down to the grip icon. A match interaction
  * in tabular mode has the same links and the same roles as in drag-drop mode, but its choices are
  * headings — painting them as chips there is wrong, and a choice cannot know which it is without

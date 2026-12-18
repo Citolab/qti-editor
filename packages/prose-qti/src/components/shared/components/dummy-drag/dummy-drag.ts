@@ -71,8 +71,8 @@ export class DummyDrag extends LitElement {
    */
   override render() {
     return html`
-      <span part="drag-control"></span>
-      <span class="label" part="chip-label"><slot>${this.label}</slot></span>
+      <span part="control"></span>
+      <span class="label" part="label"><slot>${this.label}</slot></span>
     `;
   }
 

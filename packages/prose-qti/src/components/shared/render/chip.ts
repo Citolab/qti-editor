@@ -5,8 +5,8 @@ import '../components/dummy-drag/register.js';
 /**
  * Canonical fake-drag rendered *inside* the drop slot for all four drag-drop
  * interactions (match, gap-match, order, associate). Returns a
- * `<dummy-drag part="drag">` custom element; visual styling comes from
- * qti-theme via `<host>::part(drag)` selectors (see qti-theme's per-interaction
+ * `<dummy-drag part="chip">` custom element; visual styling comes from
+ * qti-theme via `<host>::part(chip)` selectors (see qti-theme's per-interaction
  * CSS), so the editor preview matches the runtime drag look.
  *
  * Structurally mirrors what qti-components does at runtime: the drag node is
@@ -16,7 +16,7 @@ import '../components/dummy-drag/register.js';
  *
  * `exportparts` forwards the chip's *inner* parts up one shadow level. `::part()` only reaches one
  * level, and this chip lives inside the drop host's shadow, so without forwarding the theme's
- * `qti-match-interaction ::part(drag-control)::before` rule — the one that draws the grip icon —
+ * `qti-match-interaction ::part(chip-control)::before` rule — the one that draws the grip icon —
  * cannot see it. That is why placed chips were painted but had no grip.
  *
  * `onRemove` is invoked when the × is clicked; the wrapper calls
@@ -29,8 +29,8 @@ export function renderEditChip(
 ): TemplateResult {
   return html`
     <dummy-drag
-      part="drag"
-      exportparts="drag-control, chip-label"
+      part="chip"
+      exportparts="control: chip-control, label: chip-label"
       .identifier=${identifier}
       .label=${label}
       @dummy-drag-remove=${(event: Event) => {

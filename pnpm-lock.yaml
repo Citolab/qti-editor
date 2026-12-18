@@ -7,47 +7,47 @@ settings:
 catalogs:
   default:
     '@citolab/qti-components':
-      specifier: ^9.1.0
-      version: 9.1.0
+      specifier: 10.0.0-next.92
+      version: 10.0.0-next.92
     '@qti-components/base':
-      specifier: ^2.2.0
-      version: 2.2.0
+      specifier: 3.0.0-next.35
+      version: 3.0.0-next.35
     '@qti-components/choice-interaction':
-      specifier: ^1.1.5
-      version: 1.1.5
+      specifier: 2.0.0-next.9
+      version: 2.0.0-next.9
     '@qti-components/extended-text-interaction':
-      specifier: ^1.1.5
-      version: 1.1.5
+      specifier: 2.0.0-next.10
+      version: 2.0.0-next.10
     '@qti-components/gap-match-interaction':
-      specifier: ^1.2.0
-      version: 1.2.0
+      specifier: 2.0.0-next.9
+      version: 2.0.0-next.9
     '@qti-components/hottext-interaction':
-      specifier: ^1.2.0
-      version: 1.2.0
+      specifier: 2.0.0-next.7
+      version: 2.0.0-next.7
     '@qti-components/inline-choice-interaction':
-      specifier: ^2.0.1
-      version: 2.0.1
+      specifier: 3.0.0-next.10
+      version: 3.0.0-next.10
     '@qti-components/interactions-core':
-      specifier: ^2.1.2
-      version: 2.1.2
+      specifier: 3.0.0-next.17
+      version: 3.0.0-next.17
     '@qti-components/match-interaction':
-      specifier: ^2.0.0
-      version: 2.0.0
+      specifier: 3.0.0-next.10
+      version: 3.0.0-next.10
     '@qti-components/order-interaction':
-      specifier: ^2.0.0
-      version: 2.0.0
+      specifier: 3.0.0-next.12
+      version: 3.0.0-next.12
     '@qti-components/select-point-interaction':
-      specifier: ^1.1.5
-      version: 1.1.5
+      specifier: 2.0.0-next.8
+      version: 2.0.0-next.8
     '@qti-components/text-entry-interaction':
-      specifier: ^1.1.6
-      version: 1.1.6
+      specifier: 2.0.0-next.11
+      version: 2.0.0-next.11
     '@qti-components/theme':
-      specifier: ^2.2.0
-      version: 2.2.0
+      specifier: 3.0.0-next.14
+      version: 3.0.0-next.14
     '@qti-components/transformers':
-      specifier: ^1.7.2
-      version: 1.7.2
+      specifier: 2.0.0-next.9
+      version: 2.0.0-next.9
 
 overrides:
   prosekit: ^0.21.4
@@ -90,7 +90,7 @@ importers:
         version: 0.11.0
       '@qti-components/theme':
         specifier: 'catalog:'
-        version: 2.2.0
+        version: 3.0.0-next.14
       '@storybook/addon-a11y':
         specifier: ^10.5.5
         version: 10.5.9(storybook@10.5.9(@types/react@18.3.28)(prettier@3.8.1)(react@18.3.1))
@@ -240,10 +240,10 @@ importers:
         version: link:../../packages/prose-qti
       '@citolab/qti-components':
         specifier: 'catalog:'
-        version: 9.1.0
+        version: 10.0.0-next.92
       '@qti-components/theme':
         specifier: 'catalog:'
-        version: 2.2.0
+        version: 3.0.0-next.14
       lit:
         specifier: ^3.3.3
         version: 3.3.3
@@ -301,10 +301,10 @@ importers:
         version: 2.1.2
       '@qti-components/theme':
         specifier: 'catalog:'
-        version: 2.2.0
+        version: 3.0.0-next.14
       '@qti-components/transformers':
         specifier: 'catalog:'
-        version: 1.7.2
+        version: 2.0.0-next.9
       lit:
         specifier: ^3.3.3
         version: 3.3.3
@@ -383,7 +383,7 @@ importers:
         version: 1.1.6
       '@qti-components/theme':
         specifier: 'catalog:'
-        version: 2.2.0
+        version: 3.0.0-next.14
       astro:
         specifier: ^5.7.2
         version: 5.18.1(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.32.0)(rollup@4.60.1)(supports-color@8.1.1)(tsx@4.23.12)(typescript@5.9.3)(yaml@2.9.0)
@@ -484,43 +484,43 @@ importers:
         version: 1.1.6
       '@qti-components/base':
         specifier: 'catalog:'
-        version: 2.2.0(@lit/context@1.1.6)(lit@3.3.3)
+        version: 3.0.0-next.35(@lit/context@1.1.6)(lit@3.3.3)
       '@qti-components/choice-interaction':
         specifier: 'catalog:'
-        version: 1.1.5(@lit/context@1.1.6)(lit@3.3.3)
+        version: 2.0.0-next.9(@lit/context@1.1.6)(lit@3.3.3)
       '@qti-components/extended-text-interaction':
         specifier: 'catalog:'
-        version: 1.1.5(@lit/context@1.1.6)(lit@3.3.3)
+        version: 2.0.0-next.10(@lit/context@1.1.6)(lit@3.3.3)
       '@qti-components/gap-match-interaction':
         specifier: 'catalog:'
-        version: 1.2.0(@lit/context@1.1.6)(lit@3.3.3)
+        version: 2.0.0-next.9(@lit/context@1.1.6)(lit@3.3.3)
       '@qti-components/hottext-interaction':
         specifier: 'catalog:'
-        version: 1.2.0(@lit/context@1.1.6)(lit@3.3.3)
+        version: 2.0.0-next.7(@lit/context@1.1.6)(lit@3.3.3)
       '@qti-components/inline-choice-interaction':
         specifier: 'catalog:'
-        version: 2.0.1(@lit/context@1.1.6)(lit@3.3.3)
+        version: 3.0.0-next.10(@lit/context@1.1.6)(lit@3.3.3)
       '@qti-components/interactions-core':
         specifier: 'catalog:'
-        version: 2.1.2(@lit/context@1.1.6)(lit@3.3.3)
+        version: 3.0.0-next.17(@lit/context@1.1.6)(lit@3.3.3)
       '@qti-components/match-interaction':
         specifier: 'catalog:'
-        version: 2.0.0(@lit/context@1.1.6)(lit@3.3.3)
+        version: 3.0.0-next.10(@lit/context@1.1.6)(lit@3.3.3)
       '@qti-components/order-interaction':
         specifier: 'catalog:'
-        version: 2.0.0(@lit/context@1.1.6)(lit@3.3.3)
+        version: 3.0.0-next.12(@lit/context@1.1.6)(lit@3.3.3)
       '@qti-components/select-point-interaction':
         specifier: 'catalog:'
-        version: 1.1.5(@lit/context@1.1.6)(lit@3.3.3)
+        version: 2.0.0-next.8(@lit/context@1.1.6)(lit@3.3.3)
       '@qti-components/text-entry-interaction':
         specifier: 'catalog:'
-        version: 1.1.6(@lit/context@1.1.6)(lit@3.3.3)
+        version: 2.0.0-next.11(@lit/context@1.1.6)(lit@3.3.3)
       '@qti-components/theme':
         specifier: 'catalog:'
-        version: 2.2.0
+        version: 3.0.0-next.14
       '@qti-components/transformers':
         specifier: 'catalog:'
-        version: 1.7.2
+        version: 2.0.0-next.9
       lit:
         specifier: ^3.3.3
         version: 3.3.3
@@ -595,10 +595,6 @@ importers:
       vitest:
         specifier: ^4.1.10
         version: 4.1.11(@types/node@24.12.2)(@vitest/browser-playwright@4.1.11)(@vitest/coverage-v8@4.1.11)(@vitest/ui@4.1.11)(vite@6.4.3(@types/node@20.19.43)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.12)(yaml@2.9.0))
-
-  packages/prose-qti/item-roundtrip: {}
-
-  packages/prose-qti/qti3-item-import: {}
 
   packages/prose-qti/src/core: {}
 
@@ -788,8 +784,8 @@ packages:
     peerDependencies:
       storybook: ^0.0.0-0 || ^10.1.0 || ^10.1.0-0 || ^10.2.0-0 || ^10.3.0-0 || ^10.4.0-0 || ^10.5.0-0 || ^10.6.0-0
 
-  '@citolab/qti-components@9.1.0':
-    resolution: {integrity: sha512-uyQU13GoZtdhBu8TKdRD4i1Xumrdop6IFtui9ZDUHyMOFOfsF7oHzuOnAgOUXR+C3XKiwHGGYbRp1GZ3ayhy8w==}
+  '@citolab/qti-components@10.0.0-next.92':
+    resolution: {integrity: sha512-2FENeeNU3eUSVi9TNechsn8AJ/ctFi5gTA2UeBjlwoyWZ3RNIIFGtsLD7d1+85QdeI8AYWdyptrWAjZRIl397Q==}
 
   '@clack/core@1.5.0':
     resolution: {integrity: sha512-zNikCcd8BbcEvzzG1sbXFrRHFk5kHPrpwZwksPvf9qyQO1Teb7JaXaOAxXZei9nZLDW0gaZawiuTCji88bTBhw==}
@@ -2137,80 +2133,83 @@ packages:
     engines: {node: '>=22.0.0'}
     hasBin: true
 
-  '@qti-components/base@2.2.0':
-    resolution: {integrity: sha512-b5ZLdVjq048S1leVIggyXui2LkDC0maKWM77hoqQAW92DO2ZyqkJPZopSsM4nCUI0uFmqrQC8TJ0NCUPq5T/Lw==}
+  '@qti-components/base@3.0.0-next.35':
+    resolution: {integrity: sha512-vN5/R1xjiAnVsde4q4IxTSRNfd65+0UGoEedfG8jVztMiItELgCnzpzYWFSwwgC1OSdDJ0PpDEuAXsTwmko7wA==}
     peerDependencies:
       '@lit/context': ^1.1.6
       lit: ^3.3.1
 
-  '@qti-components/choice-interaction@1.1.5':
-    resolution: {integrity: sha512-xiS/2ZJhlBU/u+o/kISunKWpGb42dimgdRYOlWtqVa35J7ieg/85iTQ8DVgDfocWY+qiabMrjvBKuWnvnyx4kg==}
+  '@qti-components/choice-interaction@2.0.0-next.9':
+    resolution: {integrity: sha512-HhUcI9xSCYLx7jAuIcYcb/gMUsjizWlq8CYNqadix8nAkVIsJsJ72SMr76AUBLP7qttVytUoIIhN9pbqa+Q1TQ==}
     peerDependencies:
       '@lit/context': ^1.1.6
       lit: ^3.3.1
 
-  '@qti-components/extended-text-interaction@1.1.5':
-    resolution: {integrity: sha512-kk2ZBflFHthVuJBrllIt9BgpUaR3/GFRysg4djnJ8ff2mDA/qWAkixS0NpLVHdLwNW+2dOMyvRGsV2kMHckl0g==}
+  '@qti-components/delivery@0.1.0-next.18':
+    resolution: {integrity: sha512-sq733FjjrgNOrjrItGgjY46iD8X8ewXmFSMc0ANAQVAQdzc/FmFP4bkYt4i0YMcGftGfWLtoOEyruUp7kJUQcg==}
+
+  '@qti-components/extended-text-interaction@2.0.0-next.10':
+    resolution: {integrity: sha512-EDYi4k2/VjC8ydKPITgvYWsovi43UBGDgj506SrAYyqwwj3o2K4nCNwxq2Vhwq9hQy7Li5ey4ZH5KzHangwFxg==}
     peerDependencies:
       '@lit/context': ^1.1.6
       lit: ^3.3.1
 
-  '@qti-components/gap-match-interaction@1.2.0':
-    resolution: {integrity: sha512-AiVxUhCrrddRM+0mijiHcmkSgD3S8ZsMa7lb1ffouoLIqu1SuC9iDMQpYPhptfHFGl3fnc9MsCr0tOXeRL41OQ==}
+  '@qti-components/gap-match-interaction@2.0.0-next.9':
+    resolution: {integrity: sha512-6NMtk9cx0xyFjV5ywDNKd4/5/42p/VChtrMUll22l8gHpUWbkRsFHKEnqGK+Y9BJO3j6B5fufIoJeq2UgIg2uQ==}
     peerDependencies:
       '@lit/context': ^1.1.6
       lit: ^3.3.1
 
-  '@qti-components/hottext-interaction@1.2.0':
-    resolution: {integrity: sha512-AUhJCP9VNJwuknaK46nUNJ3G6UZihd2+VP9HKZ3WQ+JjQRGkoIa1GSEcVQfIX/bPR/JT0e0AKKzPKlj0GACXPQ==}
+  '@qti-components/hottext-interaction@2.0.0-next.7':
+    resolution: {integrity: sha512-yz+55yiskBytLw0pck+XbeNx2bj8Vh5aV6UaQoiowkX6SlAq0LWnJObomCsMjTmcaxBP6/EYIFudGsc5j3n0Qw==}
     peerDependencies:
       '@lit/context': ^1.1.6
       lit: ^3.3.1
 
-  '@qti-components/inline-choice-interaction@2.0.1':
-    resolution: {integrity: sha512-rPTVGI0BH7t5J+2AgROAYnlAX+LSJwTJuejJ2UIJy38LIRFlmD8h/xypuomc1q57I4x0kaI7+H/P9WbtLgVPEQ==}
+  '@qti-components/inline-choice-interaction@3.0.0-next.10':
+    resolution: {integrity: sha512-MhMWgtlgn+QaNKxYpfsnnzXU2jnYuuR1n8tgo/u9AYIE+jZZUmTOqTK9O2gyok937ByAgxbP2v+XeZr2ob7h9w==}
     peerDependencies:
       '@lit/context': ^1.1.6
       lit: ^3.3.1
 
-  '@qti-components/interactions-core@2.1.2':
-    resolution: {integrity: sha512-se62qi8slTQ6sLlNJv8QE7zmyUV/om/pTJtBmb60yW7rVXZe902SWZ2xPqLPvFTPTjLkRfGeMZdvZyK3hk06WQ==}
+  '@qti-components/interactions-core@3.0.0-next.17':
+    resolution: {integrity: sha512-wrQpKpwkfniSz+S2FXUnHqe1r2l8B7ulgyJqbpGjZXkswSszz1DqMdtC8L/gr3Oh0pfwcXOC7/TgBup1vgqE6w==}
     peerDependencies:
       '@lit/context': ^1.1.6
       lit: ^3.3.1
 
-  '@qti-components/match-interaction@2.0.0':
-    resolution: {integrity: sha512-c22EbXs+YsRjDQPpt/EnkIpyTUkQHvb5RKLX6r2n/720CaGmxZe0slZhHrSPPbXOsokSyV6329FBX//ibKO9tw==}
+  '@qti-components/match-interaction@3.0.0-next.10':
+    resolution: {integrity: sha512-Zs3nMZ+fL1RI8p3evYU4oksr02Rj+6llxRE6msmEctwOhdYc0Lmtm65dLq5OGjjjvKlaDyShCOg6YPCCgurIcQ==}
     peerDependencies:
       '@lit/context': ^1.1.6
       lit: ^3.3.1
 
-  '@qti-components/order-interaction@2.0.0':
-    resolution: {integrity: sha512-ftY7potpk/YmOR7f7YBhrv3mKJyBpNE0aYNNJSgpL2DhVOdIl4OIcl1w7xQ/BwplI4C1++cyUrlogxOpDm0fVw==}
+  '@qti-components/order-interaction@3.0.0-next.12':
+    resolution: {integrity: sha512-Ju3yZvFayJHXugnvkx8BRcGNstLvQq6q8qR5tEx2chwK9ZoITTb7jAp9cAIxbtUZlLEiOpa3nxzu2b5zsVTAGg==}
     peerDependencies:
       '@lit/context': ^1.1.6
       lit: ^3.3.1
 
-  '@qti-components/select-point-interaction@1.1.5':
-    resolution: {integrity: sha512-Polg7qXmtesOxBxzUWc/4yIOZAh2XmaaEsxhHP9kM+DV7Cf+YSVkevOReFQRzGmrZB9YOVxxWLXCsvhUciCnPg==}
+  '@qti-components/select-point-interaction@2.0.0-next.8':
+    resolution: {integrity: sha512-CVVOh+9LOEKTGkfoyOPuxwkGMTiJtGjr/zOdJ+OnvN7R+zPkhQDaEPYzckPMPA+Wjg8m/QlAbuc7wdwEFpYyJA==}
     peerDependencies:
       '@lit/context': ^1.1.6
       lit: ^3.3.1
 
-  '@qti-components/text-entry-interaction@1.1.6':
-    resolution: {integrity: sha512-ZAeKO3sWsJHpgrKvo0xnlG5yryymX2GAtNPvm7shS6gQx1IwsvKoIkanP0W3jVIRHCXICgU7qa5ib39JcL4sAw==}
+  '@qti-components/text-entry-interaction@2.0.0-next.11':
+    resolution: {integrity: sha512-Qa4B2+DHLMx/+pj2McYnUph7aVu/HYcnpXkLemR+xRoxP46WHXlJ3GAM+wkXlroUCPwJ3JSi1Zth3/BGz8UgSA==}
     peerDependencies:
       '@lit/context': ^1.1.6
       lit: ^3.3.1
 
-  '@qti-components/theme@2.2.0':
-    resolution: {integrity: sha512-ASQtOPjsvL8zIH31NAuJqw9olZwEeYcxaBEYzmmn7dJp7lclu/dDSPKshbl+y0fMCoTdEF9av0ihh8ChWu+02w==}
+  '@qti-components/theme@3.0.0-next.14':
+    resolution: {integrity: sha512-B8DpsVrjMcO16OzlKBXUMA6XF2aRmasePybLsqdY8JoxImSrHPl/ka8GGPUFXTmzz5bhT0RFJhfh6w369Hmn8A==}
 
-  '@qti-components/transformers@1.7.2':
-    resolution: {integrity: sha512-N+72oVIWy3uw2BF/O3iDZiSM+DQ+mkW/I48DKr++N44b0D6A6sRkfT8lah7xw2RmPl1bABfgdKygOak6LuVGVQ==}
+  '@qti-components/transformers@2.0.0-next.9':
+    resolution: {integrity: sha512-/1bsOSlmtv7FsBiWQwPjsHWjnMOtLfb19NJW8Q/Aa9UOu9jgC6BXlMS92z5Zj+XQ7g7B+K82C9aPXbWm7dHQEw==}
 
-  '@qti-components/utilities@1.3.3':
-    resolution: {integrity: sha512-7IQDh3liBDsiGPcvJAW5UPU5ZdhwOEHimQNW8Cq/0NcAUup8fFn3WZL1XY3FvkhmZr9XOUAhb596Lxna4W/dGw==}
+  '@qti-components/utilities@2.0.0-next.1':
+    resolution: {integrity: sha512-rJ8EpGEqJ9kw+Wr9Xg+88gxz3LEwLgkknt41jTaQG8cIzsWX9AUU/wCmM/+S3SAIZA2ebGgA9gQFZoKsbSuIAQ==}
     peerDependencies:
       lit: ^3.3.1
 
@@ -6621,11 +6620,12 @@ snapshots:
       - '@chromatic-com/playwright'
       - '@chromatic-com/vitest'
 
-  '@citolab/qti-components@9.1.0':
+  '@citolab/qti-components@10.0.0-next.92':
     dependencies:
       '@heximal/templates': 0.1.5
       '@lit/context': 1.1.6
       lit: 3.3.3
+      lit-html: 3.3.2
 
   '@clack/core@1.5.0':
     dependencies:
@@ -7851,97 +7851,101 @@ snapshots:
       '@pwrs/cem-win32-arm64': 0.11.0
       '@pwrs/cem-win32-x64': 0.11.0
 
-  '@qti-components/base@2.2.0(@lit/context@1.1.6)(lit@3.3.3)':
+  '@qti-components/base@3.0.0-next.35(@lit/context@1.1.6)(lit@3.3.3)':
     dependencies:
       '@lit/context': 1.1.6
-      '@qti-components/utilities': 1.3.3(lit@3.3.3)
+      '@qti-components/utilities': 2.0.0-next.1(lit@3.3.3)
       lit: 3.3.3
 
-  '@qti-components/choice-interaction@1.1.5(@lit/context@1.1.6)(lit@3.3.3)':
+  '@qti-components/choice-interaction@2.0.0-next.9(@lit/context@1.1.6)(lit@3.3.3)':
     dependencies:
       '@lit/context': 1.1.6
-      '@qti-components/base': 2.2.0(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/interactions-core': 2.1.2(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/utilities': 1.3.3(lit@3.3.3)
+      '@qti-components/base': 3.0.0-next.35(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/interactions-core': 3.0.0-next.17(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/utilities': 2.0.0-next.1(lit@3.3.3)
       lit: 3.3.3
 
-  '@qti-components/extended-text-interaction@1.1.5(@lit/context@1.1.6)(lit@3.3.3)':
+  '@qti-components/delivery@0.1.0-next.18': {}
+
+  '@qti-components/extended-text-interaction@2.0.0-next.10(@lit/context@1.1.6)(lit@3.3.3)':
     dependencies:
       '@lit/context': 1.1.6
-      '@qti-components/base': 2.2.0(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/interactions-core': 2.1.2(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/utilities': 1.3.3(lit@3.3.3)
+      '@qti-components/base': 3.0.0-next.35(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/interactions-core': 3.0.0-next.17(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/utilities': 2.0.0-next.1(lit@3.3.3)
       lit: 3.3.3
 
-  '@qti-components/gap-match-interaction@1.2.0(@lit/context@1.1.6)(lit@3.3.3)':
+  '@qti-components/gap-match-interaction@2.0.0-next.9(@lit/context@1.1.6)(lit@3.3.3)':
     dependencies:
       '@lit/context': 1.1.6
-      '@qti-components/base': 2.2.0(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/interactions-core': 2.1.2(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/utilities': 1.3.3(lit@3.3.3)
+      '@qti-components/base': 3.0.0-next.35(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/interactions-core': 3.0.0-next.17(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/utilities': 2.0.0-next.1(lit@3.3.3)
       lit: 3.3.3
 
-  '@qti-components/hottext-interaction@1.2.0(@lit/context@1.1.6)(lit@3.3.3)':
+  '@qti-components/hottext-interaction@2.0.0-next.7(@lit/context@1.1.6)(lit@3.3.3)':
     dependencies:
       '@lit/context': 1.1.6
-      '@qti-components/base': 2.2.0(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/interactions-core': 2.1.2(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/utilities': 1.3.3(lit@3.3.3)
+      '@qti-components/base': 3.0.0-next.35(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/interactions-core': 3.0.0-next.17(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/utilities': 2.0.0-next.1(lit@3.3.3)
       lit: 3.3.3
 
-  '@qti-components/inline-choice-interaction@2.0.1(@lit/context@1.1.6)(lit@3.3.3)':
+  '@qti-components/inline-choice-interaction@3.0.0-next.10(@lit/context@1.1.6)(lit@3.3.3)':
     dependencies:
       '@lit/context': 1.1.6
-      '@qti-components/base': 2.2.0(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/interactions-core': 2.1.2(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/utilities': 1.3.3(lit@3.3.3)
+      '@qti-components/base': 3.0.0-next.35(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/interactions-core': 3.0.0-next.17(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/utilities': 2.0.0-next.1(lit@3.3.3)
       lit: 3.3.3
 
-  '@qti-components/interactions-core@2.1.2(@lit/context@1.1.6)(lit@3.3.3)':
+  '@qti-components/interactions-core@3.0.0-next.17(@lit/context@1.1.6)(lit@3.3.3)':
     dependencies:
       '@lit/context': 1.1.6
-      '@qti-components/base': 2.2.0(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/utilities': 1.3.3(lit@3.3.3)
+      '@qti-components/base': 3.0.0-next.35(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/utilities': 2.0.0-next.1(lit@3.3.3)
       lit: 3.3.3
       observable-polyfill: 0.0.29
 
-  '@qti-components/match-interaction@2.0.0(@lit/context@1.1.6)(lit@3.3.3)':
+  '@qti-components/match-interaction@3.0.0-next.10(@lit/context@1.1.6)(lit@3.3.3)':
     dependencies:
       '@lit/context': 1.1.6
-      '@qti-components/base': 2.2.0(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/interactions-core': 2.1.2(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/utilities': 1.3.3(lit@3.3.3)
+      '@qti-components/base': 3.0.0-next.35(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/interactions-core': 3.0.0-next.17(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/utilities': 2.0.0-next.1(lit@3.3.3)
       lit: 3.3.3
 
-  '@qti-components/order-interaction@2.0.0(@lit/context@1.1.6)(lit@3.3.3)':
+  '@qti-components/order-interaction@3.0.0-next.12(@lit/context@1.1.6)(lit@3.3.3)':
     dependencies:
       '@lit/context': 1.1.6
-      '@qti-components/base': 2.2.0(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/interactions-core': 2.1.2(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/utilities': 1.3.3(lit@3.3.3)
+      '@qti-components/base': 3.0.0-next.35(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/interactions-core': 3.0.0-next.17(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/utilities': 2.0.0-next.1(lit@3.3.3)
       lit: 3.3.3
 
-  '@qti-components/select-point-interaction@1.1.5(@lit/context@1.1.6)(lit@3.3.3)':
+  '@qti-components/select-point-interaction@2.0.0-next.8(@lit/context@1.1.6)(lit@3.3.3)':
     dependencies:
       '@lit/context': 1.1.6
-      '@qti-components/base': 2.2.0(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/interactions-core': 2.1.2(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/utilities': 1.3.3(lit@3.3.3)
+      '@qti-components/base': 3.0.0-next.35(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/interactions-core': 3.0.0-next.17(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/utilities': 2.0.0-next.1(lit@3.3.3)
       lit: 3.3.3
 
-  '@qti-components/text-entry-interaction@1.1.6(@lit/context@1.1.6)(lit@3.3.3)':
+  '@qti-components/text-entry-interaction@2.0.0-next.11(@lit/context@1.1.6)(lit@3.3.3)':
     dependencies:
       '@lit/context': 1.1.6
-      '@qti-components/base': 2.2.0(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/interactions-core': 2.1.2(@lit/context@1.1.6)(lit@3.3.3)
-      '@qti-components/utilities': 1.3.3(lit@3.3.3)
+      '@qti-components/base': 3.0.0-next.35(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/interactions-core': 3.0.0-next.17(@lit/context@1.1.6)(lit@3.3.3)
+      '@qti-components/utilities': 2.0.0-next.1(lit@3.3.3)
       lit: 3.3.3
 
-  '@qti-components/theme@2.2.0': {}
+  '@qti-components/theme@3.0.0-next.14': {}
 
-  '@qti-components/transformers@1.7.2': {}
+  '@qti-components/transformers@2.0.0-next.9':
+    dependencies:
+      '@qti-components/delivery': 0.1.0-next.18
 
-  '@qti-components/utilities@1.3.3(lit@3.3.3)':
+  '@qti-components/utilities@2.0.0-next.1(lit@3.3.3)':
     dependencies:
       lit: 3.3.3
 
