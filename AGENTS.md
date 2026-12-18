@@ -98,13 +98,14 @@ Two lanes, as in qti-components (its `CLAUDE.md` → Working agreement):
   origin/<lane>`, upstream unset; never switch branches in the root checkout), a PR into the same
   lane with a conventional-commit title (the squash commit). Both lanes require the `ci` check
   (rulesets "main" and "Next"); `main` also needs a review.
-- A change that touches only `docs/` needs no worktree and no PR on `next`: in the root checkout on
-  `next`, `git pull --ff-only origin next`, edit, commit, `git push origin next`.
+- A change that touches only `docs/` and `plans/` needs no worktree and no PR on `next`: in the
+  root checkout on `next`, `git pull --ff-only origin next`, edit, commit, `git push origin next`
+  (as qti-components does for `plans/`).
 - A new changeset goes in `.changeset/`, never in `.changeset/pre/`: that folder holds the
   changesets a `next.N` release already consumed, and only the release bot writes there (CI fails a
   PR that adds a file there).
 - Guards: `.claude/hooks/guard-git.mjs` refuses commits in the root checkout on a lane (except the
-  docs-only commit on `next`) and every push to `main`; `.claude/settings.json` asks before
+  docs- and plans-only commit on `next`) and every push to `main`; `.claude/settings.json` asks before
   commit, push, PR and release, and denies publishing from a laptop. Husky runs lint-staged and VRT
   on commit, commitlint on the message, and the whole-repo lint on push.
 - When 10.0 is stable: pins back to caret ranges, `pnpm exec changeset pre exit` on `next`, merge
