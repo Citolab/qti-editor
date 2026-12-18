@@ -135,7 +135,7 @@ export default defineConfig({
         test: {
           name: 'node',
           environment: 'node',
-          include: ['packages/**/src/**/*.node.test.ts']
+          include: ['packages/**/src/**/*.node.test.ts', 'tools/**/*.node.test.ts']
         }
       },
       {
