@@ -22,6 +22,7 @@ import {
 import { defineTable, type TableExtension } from 'prosekit/extensions/table'
 import { defineText, type TextExtension } from 'prosekit/extensions/text'
 
+import { tableCaptionSpec } from '../prosemirror/html-schema/index.js'
 import { defineGapCursorParagraph } from './gap-cursor-paragraph.js'
 import { defineList, type ListExtension, type ListOptions } from './list.js'
 import { defineEm, defineStrong, type EmExtension, type StrongExtension } from './strong-em.js'
@@ -235,6 +236,10 @@ export function defineBasicExtension(options?: BasicExtensionOptions): BasicExte
     // lines); a bordered table's new rows and columns get its lines too.
     defineTableClasses(),
     defineTableBorders(),
+    // `<caption>`, kept as a table attribute — see `table-caption.ts` for why it cannot be a node.
+    // After `defineTableClasses()`: both set the table's `toDOM`, the last one wins, and only this
+    // one writes the caption back (both write an explicit attrs object, so the class still lands).
+    defineNodeSpec({ name: 'table', ...tableCaptionSpec }),
     // Marks
     defineEm(),
     defineStrong(),

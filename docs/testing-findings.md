@@ -395,3 +395,10 @@ Found on 1EdTech's conformance item `gap-match-example-2.xml` (Q6, in `apps/e2e/
 - The `qti-inline-choice-interaction` trigger showed the correct choice's `textContent` (½ as "12"). **Fixed**: for a choice that holds a `<math>`, it now renders copies of the choice's nodes, as the runtime's trigger does.
 - A filled `qti-gap` in the gap-match edit view labels its chip with the dragged gap text's `textContent` (`CorrectionState.labelOf` returns a string), so a formula chip reads as its digits. **Open**. Fixing it means changing the correction context's label from a string to content, which every drop-target consumer reads.
 - Playwright's text engine does not match the text of a MathML formula (`getByText('a=c')` and a whitespace-tolerant pattern both time out in the runtime iframe), so the Q12 runtime test selects the choice by `identifier`.
+
+## 35. A table caption is carried and exported, but neither shown nor editable — **open**
+
+`tableCaptionSpec` (`packages/prose-extensions/src/prosemirror/html-schema/table-caption.ts`) keeps a `<caption>` as the table node's `caption` attribute and writes it back from `toDOM`. An editor that renders tables with prosemirror-tables' `columnResizing` plugin — ProseKit's `defineTable()` installs it, and so does the example editor — never calls that `toDOM`: its `TableView` builds the `<table>` itself. The caption therefore survives import and export but is not on screen while editing, and there is no UI to change it. Markup inside a caption (`<em>`, a link) is flattened to its text on import; `findUnrepresentableElements` reports each such element (`data.insideSkipped: 'caption'`), so the loss is visible.
+
+- **Fix**: a `TableView` subclass that renders the caption, or an attributes-panel field for it in the host. Neither is in this repo.
+- **Where to look**: `packages/prose-extensions/src/prosemirror/html-schema/table-caption.ts`; `packages/prose-qti/src/schema/table-caption.browser.test.ts`.
