@@ -3,7 +3,7 @@ import { css, type CSSResultGroup } from 'lit';
 /*
  * Shadow CSS is intentionally minimal — only what is structurally required (host layout, label
  * whitespace, button geometry/hover-reveal). The chip visual (border, background, padding) is owned
- * by qti-theme and reached from outside via host::part(drag) selectors. See qti.css.
+ * by qti-theme and reached from outside via host::part(chip) selectors. See qti.css.
  */
 const styles: CSSResultGroup = css`
   :host {
@@ -15,12 +15,13 @@ const styles: CSSResultGroup = css`
 
   /*
    * The grip. Deliberately empty and unpainted here: qti-theme draws it through
-   * "qti-match-interaction ::part(drag-control)::before" (the grip mixin's mask-image), the same
-   * selector it uses for the runtime chip. Exposing the part is the whole contract — the editor
+   * "qti-match-interaction ::part(chip-control)::before" (the grip mixin's mask-image; the host
+   * forwards this element's control part under that name), the same selector it uses for the
+   * runtime chip. Exposing the part is the whole contract — the editor
    * gets the runtime's icon for free and cannot drift from it. Without this the placed chips were
    * correctly purple but had no grip, because nothing in the shadow carried that part.
    */
-  [part='drag-control'] {
+  [part='control'] {
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;

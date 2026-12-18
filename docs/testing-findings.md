@@ -429,3 +429,10 @@ The Node conversion (`@citolab/prose-qti-node`) runs on linkedom. There `getAttr
 
 - **Resolution**: `readGlobalAttr` (`packages/prose-extensions/src/prosemirror/html-schema/global-attrs.ts`) reads the literal `xml:lang` attribute, then looks for an attribute whose `namespaceURI` is the XML namespace, and never calls `getAttributeNS`.
 - **Where to look**: `packages/prose-qti-node/src/node-conversion.node.test.ts` ("global attributes on content").
+
+## 36. Under the qti-components 10 theme, `findByShadowRole` names the inline-choice trigger wrongly — **upstream** (dom-accessibility-api)
+
+Theme 3 gives the inline-choice trigger's `[part=value]::before` the content `"\200B" / ""`: a zero-width space with empty alt text, so the trigger keeps its line height when it shows nothing. Playwright honours the alt text and names the button after its value (`hoger`). dom-accessibility-api, which `shadow-dom-testing-library` uses, reads the whole declaration as text and names it `" / "hoger`. Handing that element to `userEvent.click` makes vitest build a locator from that name, which matches nothing, and the click times out. Found when the attributes-panel test from #94 first ran on the qti-components 10 lane.
+
+- **Resolution**: click the trigger through `page.getByRole('button', { name, expanded })`, which Playwright resolves itself, piercing the shadow root.
+- **Where to look**: `apps/e2e/stories/item006-qti-inline-choice-interaction.regression.browser.test.ts` ("attributes panel renders qti-inline-choice identifier read-only …").

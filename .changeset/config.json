@@ -3,7 +3,7 @@
   "changelog": ["@changesets/changelog-github", { "repo": "Citolab/qti-editor" }],
   "commit": false,
   "format": false,
-  "fixed": [],
+  "fixed": [["@citolab/prose-qti", "@citolab/prose-extensions", "@citolab/prose-qti-node"]],
   "linked": [],
   "access": "public",
   "baseBranch": "main",

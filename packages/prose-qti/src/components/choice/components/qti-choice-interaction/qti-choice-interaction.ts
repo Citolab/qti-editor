@@ -131,6 +131,6 @@ export class QtiChoiceInteractionEdit extends ChoiceInteractionBase {
   }
 
   override render() {
-    return html`<slot part="prompt" name="prompt"></slot><slot part="slot"></slot>`;
+    return html`<slot part="prompt" name="prompt"></slot><slot part="choices"></slot>`;
   }
 }

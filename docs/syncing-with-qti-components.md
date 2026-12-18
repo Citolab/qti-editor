@@ -18,6 +18,27 @@ To move to newer components releases, edit the ranges in `pnpm-workspace.yaml`
 and run `pnpm install`. Commit the workspace file and `pnpm-lock.yaml` together
 so teammates and CI resolve the same versions.
 
+### qti-components 10 (`next`)
+
+Until 10.0 is stable the catalog pins the `next` prereleases **exactly**: a caret on a
+prerelease floats to any later `next.N`, and a `next` may break. To move on, read each
+package's `next` dist-tag (`npm view @qti-components/theme dist-tags`), set every pin at once,
+and run `pnpm install`. pnpm 11's release-age gate refuses a version younger than a day; Citolab's
+qti-components packages (`@citolab/qti-components`, `@qti-components/*`) are exempt by name in
+`minimumReleaseAgeExclude` in `pnpm-workspace.yaml`, since a `next` is often hours old. Every
+other dependency keeps the gate.
+
+Two things move with a theme release that only the VRT suite catches, not the type checker or
+`pnpm test`. CI does not run VRT, so run `pnpm test:vrt` by hand on every bump:
+
+- the part and state names the editor's previews emit (qti-components `packages/qti-theme/CONTRACT.md`
+  §3). The editor's chips, banks and drops are its own templates, so a renamed part or state
+  leaves them unpainted without an error. The editor sets only the 10 names, none of the 9.x
+  ones (`components/shared/drag-drop-states.ts`).
+- the Kennisnet look of the regression stories, `apps/e2e/stories/kennisnet.css`: a copy of
+  qti-components' `[data-qti-theme='kennisnet']` preset in `.storybook/themes.css`. Copy it again
+  when it changes there.
+
 ## Deterministic local link workflow (no yalc)
 
 For fast local iteration, this repo includes deterministic link/unlink commands

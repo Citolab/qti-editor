@@ -78,6 +78,19 @@ Keep private:
 - Packages that depend on another publishable package in this repo (e.g. `@citolab/prose-qti` depends on `@citolab/prose-extensions`) declare that dependency with the pnpm `workspace:*` protocol, never a pinned version. Pinning it manually goes stale the moment the depended-on package's version bumps and breaks local installs/CI (see the `fix: workspace resolution` and `fix: try pinning pkg versions due to ci breakage` commits).
 - `workspace:*` is only valid for local development; `pnpm publish` rewrites it to a real version range automatically at publish time, so consumers installing from npm never see the `workspace:*` specifier.
 
+### One version for all three (from 2.0)
+
+- From 2.0, `@citolab/prose-qti`, `@citolab/prose-extensions` and `@citolab/prose-qti-node` share one
+  version: they are a Changesets `fixed` group (`.changeset/config.json`). Every release bumps all
+  three to the same version, also a package without a changeset of its own, so a host installs
+  "2.x.y of everything" and never has to work out which combination fits.
+- Why: the three are one product in three pieces. `prose-qti` depends on `prose-extensions`, and
+  `prose-qti-node` is a bundle of `prose-qti` that only lists it as a devDependency, which Changesets
+  does not follow: without the group, a `prose-qti` change could ship without a matching
+  `prose-qti-node`. Up to 1.x their numbers drifted (prose-qti 1.24.1, prose-extensions 1.8.1,
+  prose-qti-node 1.1.13).
+- Packages stay separate; only the numbers move together. 1.x on `main` keeps separate versions.
+
 ### Site Hosting
 
 - Deploy Firebase target `hosting:site` on changes to `apps/site` and shared package/config paths.

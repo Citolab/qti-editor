@@ -87,7 +87,7 @@ export class QtiGapEdit extends LitElement {
 
   override render() {
     // Mirror the runtime qti-components contract: a filled <qti-gap> contains
-    // a child drag element. Here that's <dummy-drag part="drag"> — the same
+    // a child drag element. Here that's <dummy-drag part="chip …"> — the same
     // element used inside drop slots of the other three drag-drop interactions.
     // Empty gaps render nothing so they don't reserve layout for an invisible
     // chip. The × inside <dummy-drag> dispatches `dummy-drag-remove`; we
@@ -95,9 +95,9 @@ export class QtiGapEdit extends LitElement {
     // a plain click (it inspects composedPath() for the gap).
     //
     // `exportparts` is what gives the chip its grip. The theme draws it with
-    // `qti-gap-match-interaction ::part(drag-control)::before`, and `::part()` reaches exactly ONE
+    // `qti-gap-match-interaction ::part(chip-control)::before`, and `::part()` reaches exactly ONE
     // shadow level: from the document that selector can see into this element's shadow root, but
-    // `drag-control` lives one level deeper still, inside <dummy-drag>'s own. Forwarding it here
+    // `control` lives one level deeper still, inside <dummy-drag>'s own. Forwarding it here
     // republishes it as a part of <qti-gap>, which is where the theme is looking. Without it the
     // chip painted correctly and had no handle — `renderEditChip` carries the same line for the
     // same reason, and this element renders its chip inline rather than through it, so it needs its
@@ -106,8 +106,8 @@ export class QtiGapEdit extends LitElement {
     return html`<div part="drop">
       ${this.occupant != null
         ? html`<dummy-drag
-            part="drag"
-            exportparts="drag-control, chip-label"
+            part="chip text"
+            exportparts="control: chip-control, label: chip-label"
             .identifier=${this.identifier ?? ''}
             .label=${this.assignedLabel ?? ''}
           ></dummy-drag>`

@@ -2,15 +2,19 @@
  * The chip / drop vocabulary qti-theme and the brand overlays style against.
  *
  * In the runtime these states are a side effect of running the drag machinery: `DragDropCoreMixin`
- * adds `drag` to every element in the drag role set and `droppable` to every drop target. The editor
+ * adds `chip` to every element in the drag role set and `drop` to every drop target. The editor
  * does its own drag handling inside a ProseMirror document and never runs that mixin, so nothing set
  * them — and every rule keyed on them missed. That is the whole reason an editor chip looked
  * different from a runtime one:
  *
- *   - qti-theme hangs the grip off `<interaction> :state(drag)::part(control)::before`, so an
+ *   - qti-theme hangs the grip off `<interaction> :state(chip)::part(control)::before`, so an
  *     unmarked chip had no drag handle at all.
- *   - a brand overlay sets its `--drag-*` on `:state(drag)` (see kennisnet.css), so an unmarked chip
- *     fell back to the neutral `@mixin drag` box — no brand colour, and for associate no border.
+ *   - the theme paints a chip from its tier-1 chip tokens on `:state(chip)`, so an unmarked chip
+ *     fell back to a plain box — no brand colour, and for associate no border.
+ *
+ * The names are qti-components 10's (CONTRACT.md §3). The 9.x names they replaced (`drag`,
+ * `droppable`, …) are not set: qti-components 10.0 drops them (roadmap 5·26), and so does this
+ * editor's 2.0.
  *
  * States rather than attributes, and that is required rather than stylistic: these elements are
  * ProseMirror-managed nodes, PM's DOMObserver runs with `attributes: true`, and it reverts any
@@ -27,7 +31,7 @@ const statesOf = (el: Element): CustomStateSet | undefined =>
 
 /** Mark the draggable chips — the bank items an author picks up. */
 export function markChips(chips: Iterable<Element>): void {
-  for (const chip of chips) statesOf(chip)?.add('drag');
+  for (const chip of chips) toggleState(statesOf(chip), 'chip', true);
 }
 
 /**
@@ -39,7 +43,7 @@ export function markChips(chips: Iterable<Element>): void {
  * a no-op for them by construction, not an oversight.
  */
 export function markDroppables(droppables: Iterable<Element>): void {
-  for (const droppable of droppables) statesOf(droppable)?.add('droppable');
+  for (const droppable of droppables) toggleState(statesOf(droppable), 'drop', true);
 }
 
 /**

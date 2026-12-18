@@ -90,8 +90,8 @@ export class QtiSimpleAssociableChoiceEdit extends LitElement {
    * an author can move a choice from one set to the other and it would then be marked both. Setting
    * it from the state, and unsetting the other, is what makes that impossible rather than unlikely.
    *
-   * `:state(drag)` is what qti-theme keys on for a chip's whole look — the --drag-* contract and
-   * the grip drawn by `:state(drag)::part(control)::before`. `:state(droppable)` is the editor-side
+   * `:state(chip)` is what qti-theme keys on for a chip's whole look — the chip tokens and
+   * the grip drawn by `:state(chip)::part(control)::before`. `:state(drop)` is the editor-side
    * spelling of the runtime's `[qti-droppable]`, which this element's own styles accept as the same
    * opt-in precisely so a ProseMirror host can use a state where the runtime uses an attribute.
    */
@@ -103,8 +103,8 @@ export class QtiSimpleAssociableChoiceEdit extends LitElement {
     // its links as chips. In tabular mode these same choices are the grid's headings.
     const role = correction.roleOf(this.identifier);
     const chips = correction.presentation === 'chips';
-    toggleState(this.internals.states, 'drag', chips && role === 'drag');
-    toggleState(this.internals.states, 'droppable', chips && role === 'drop');
+    toggleState(this.internals.states, 'chip', chips && role === 'drag');
+    toggleState(this.internals.states, 'drop', chips && role === 'drop');
 
     const drags = chips && role === 'drop' ? correction.dragsIn(this.identifier) : [];
     this.fakeDrags = drags.map(identifier => ({

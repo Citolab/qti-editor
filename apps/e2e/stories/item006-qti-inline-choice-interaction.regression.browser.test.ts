@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { findByShadowRole, findByShadowText } from 'shadow-dom-testing-library';
-import { userEvent } from 'vitest/browser';
+import { findByShadowText } from 'shadow-dom-testing-library';
+import { page, userEvent } from 'vitest/browser';
 
 import {
   exportAssessmentItemDoc,
@@ -118,7 +118,10 @@ test('attributes panel renders qti-inline-choice identifier read-only and fixed 
 
   // Open the dropdown, then put the cursor in an option's label so the panel shows its
   // qtiInlineChoice section. The trigger is the interaction's one native button.
-  await userEvent.click(await findByShadowRole(host, 'button', { expanded: false }));
+  // A Playwright locator, not findByShadowRole: the theme's `[part=value]::before` is
+  // `content: "\200B" / ""`, and dom-accessibility-api reads the alt-text syntax as text, so the
+  // name it gives the trigger matches no button Playwright can see (docs/testing-findings.md, 36).
+  await page.getByRole('button', { name: 'hoger', expanded: false }).click();
   await userEvent.click(await findByShadowText(host, 'lager'));
 
   const section = panel.querySelector<HTMLElement>('fieldset[data-node-type="qtiInlineChoice"]');

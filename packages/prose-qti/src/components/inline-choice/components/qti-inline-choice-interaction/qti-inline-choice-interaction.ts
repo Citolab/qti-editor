@@ -136,7 +136,7 @@ export class QtiInlineChoiceInteraction extends MenuAutoSizeMixin(InteractionPan
         <span part="value" class=${this._correctChoiceContent ? 'is-correct' : ''}
           >${this._correctChoiceContent ?? this.dataPrompt ?? this.i18n.t('inlineChoice.placeholder')}</span
         >
-        <span part="dropdown-icon" aria-hidden="true">▾</span>
+        <span part="icon" aria-hidden="true">▾</span>
       </button>
       <!--
         Always rendered, open or shut. The menu is what sizes the trigger — it is an in-flow grid
