@@ -224,8 +224,6 @@ export function defineBasicExtension(options?: BasicExtensionOptions): BasicExte
     defineTable(),
     // Table's own spec has no priority override, so a plain patch reaches it.
     defineNodeSpec({ name: 'table', group: 'block richtext' }),
-    // `<caption>`, kept as a table attribute — see `table-caption.ts` for why it cannot be a node.
-    defineNodeSpec({ name: 'table', ...tableCaptionSpec }),
     // ProseKit's cell content is 'block+'. `createAndFill()` picks whichever `block`-group node
     // sorts first to fill a new empty cell, and since interaction nodes are also `group: 'block'`,
     // that was not paragraph — every inserted table came out pre-filled with a question. Naming
@@ -237,6 +235,10 @@ export function defineBasicExtension(options?: BasicExtensionOptions): BasicExte
     // lines); a bordered table's new rows and columns get its lines too.
     defineTableClasses(),
     defineTableBorders(),
+    // `<caption>`, kept as a table attribute — see `table-caption.ts` for why it cannot be a node.
+    // After `defineTableClasses()`: both set the table's `toDOM`, the last one wins, and only this
+    // one writes the caption back (both write an explicit attrs object, so the class still lands).
+    defineNodeSpec({ name: 'table', ...tableCaptionSpec }),
     // Marks
     defineEm(),
     defineStrong(),
