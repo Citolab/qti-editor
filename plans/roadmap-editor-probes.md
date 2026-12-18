@@ -3,9 +3,15 @@
 Written 2026-12-18. Status: idea, nothing built. Lane: `main` for P0–P3 (stories, tests, a
 dev-only stylesheet: nothing a host sees); P4 decides its own lane.
 
-Comes after the AI editor's investigation ([roadmap-ai-editor.md](roadmap-ai-editor.md) A0): the
-probes decide which parts of an item the author can also edit by hand; the rest becomes an island
-(P4) that only the AI changes.
+Runs next to the AI editor's investigation ([roadmap-ai-editor.md](roadmap-ai-editor.md) A0), not
+after it: P0, P1 and P5 depend on no AI decision, and they answer the question A4 depends on —
+which parts of an item the author can also edit by hand; the rest becomes an island (P4) that only
+the AI changes.
+
+The authors are people used to Word, not people who know the XML (decided 2026-12-18,
+`roadmap-ai-editor.md` → Who it is for). So the probes go in the order those authors meet things:
+what Word's ribbon offers and what they paste from Word first, the rarer QTI phrasing elements
+after.
 
 ## Why
 
@@ -53,12 +59,14 @@ real-event test per story that edits it. Start with the simple marks.
 | P2  | The gap view: source and editor side by side, painted   | P0     | todo   |
 | P3  | The rest of the phrasing and block elements, attributes | P1, P2 | todo   |
 | P4  | Unsupported content as a non-editable island            | P2     | idea   |
+| P5  | Paste from Word: captured clipboard fixtures            | P0     | todo   |
 
 ```mermaid
 flowchart LR
   P0["P0 harness"] --> P1["P1 simple marks"] --> P3["P3 the rest"]
   P0 --> P2["P2 gap view"] --> P3
   P2 --> P4["P4 non-editable island (decide first)"]
+  P0 --> P5["P5 paste from Word"]
 ```
 
 ### P0 — the probe harness
@@ -115,6 +123,10 @@ XSD (`imsqti_asiv3p0p1_v1p0.xsd`) at the start; `u`, `s`, `mark`, `del`, `ins` a
 (`plans/authoring-ui-for-kept-content.md` → Principles) but get a probe each, since an imported
 item may still carry them.
 
+Order: what Word's ribbon has first (`strong`, `em`, `sub`, `sup`, `br`, and `u`/`s`/`mark`, which
+arrive from Word pastes), then the rest. The rest still gets a probe, since imported items carry
+them, but a gap there weighs less.
+
 Per mark, with real events (`userEvent`, keyboard and mouse):
 
 - [ ] Import → export round-trips (the verdict).
@@ -123,7 +135,8 @@ Per mark, with real events (`userEvent`, keyboard and mouse):
 - [ ] Select across the mark boundary and delete; undo restores it.
 - [ ] Toggle it with its command or shortcut, where one exists.
 - [ ] Two marks nested (`<strong><em>`) and overlapping: the order on export.
-- [ ] Copy and paste the marked text inside the editor and from outside (HTML clipboard).
+- [ ] Copy and paste the marked text inside the editor and from outside (HTML clipboard). Paste
+      from Word is its own family (P5).
 
 Findings that are bugs go to `docs/testing-findings.md`, as the regression suite does.
 
@@ -161,12 +174,63 @@ Findings that are bugs go to `docs/testing-findings.md`, as the regression suite
       "can be edited" × "removed by", grouped by family, with a count per verdict at the top. It
       replaces the hand-kept inventory of `plans/authoring-ui-for-kept-content.md`, which then
       links to it; every entry with `create: false` or `edit: false` is a line of work there.
+- [ ] That plan shrinks to what Word's ribbon offers: buttons for sub/sup, lists, tables, images,
+      formulas and perhaps "language of selection". Authors used to Word do not know `abbr`,
+      `dfn`, `samp` or `var` and will not look for them; those stay kept on import and are made
+      through the AI editor. The coverage report says which of the rest are common enough in real
+      items to earn a button later.
+
+### P5 — paste from Word
+
+Authors write items in Word and paste them in; it is likely the most common way content arrives.
+The editor already handles it: `createSemanticPastePlugin` in
+`packages/prose-extensions/src/prosemirror/paste-semantic-html/` (Word lists via `mso-list`, list
+markers, `v:imagedata` pictures and clipboard bitmaps, `o:p`, `WordSection1`, `MsoTitle`,
+`MsoQuote`, `b`/`i` to `strong`/`em`, foreign classes dropped) and `paste-rescue.ts` in prose-qti
+(several blocks pasted into a one-block slot). Its tests use hand-written HTML that imitates Word;
+nothing pins what Word really puts on the clipboard. Can run next to P1, needs only P0.
+
+- [ ] **Captured fixtures, not imitations.** Copy from real documents in Word for Windows and Word
+      for Mac (they differ), save the clipboard's `text/html` (and `text/plain`, and image files
+      where present) under `apps/e2e/stories/probes/__fixtures__/word/<platform>/<name>.html`,
+      with the Word version in a header comment. A small dev page that dumps the clipboard on paste
+      makes capturing repeatable.
+- [ ] One probe per kind of content, each pasted with a real paste event (`userEvent` with a
+      `DataTransfer`), not by calling the plugin:
+  - formatted text: bold, italic, underline, sub/sup, highlight, font colour;
+  - lists: bulleted, numbered, nested, restarted numbering, a list continued after a paragraph;
+  - headings (Word's built-in styles) and a title;
+  - tables: simple, merged cells, a header row, Word table styles;
+  - pictures: inline, floating, several in one paste;
+  - equations (OMML): what arrives, and whether it can become MathML;
+  - footnotes, comments and tracked changes in the copied range;
+  - hyperlinks;
+  - a whole test item as authors write it: a stem, a numbered list of options, an answer line.
+- [ ] Each probe pastes into three places: a plain paragraph, a choice's text, an interaction
+      prompt (`paste-rescue`'s case).
+- [ ] Verdicts go into `coverage.json` as family `word-paste`, with the same `kept` / `changed` /
+      `unwrapped` / `dropped`, plus `platform` and `wordVersion`; the coverage report (P3) gets a
+      Word section. A `dropped` that matters (an equation, a footnote) is a finding in
+      `docs/testing-findings.md`.
+- [ ] Out of scope here: turning a pasted Word item into interactions automatically (the AI editor's
+      job, `roadmap-ai-editor.md`); `.docx` import.
 
 ### P4 — unsupported content as a non-editable island (idea; decide first)
 
 Instead of unwrapping what the schema cannot hold, keep it as an opaque atom: `contenteditable=false`
 in the view, the original markup in an attribute, written back unchanged on export. The author can
 move or delete it, not edit inside it.
+
+This is not a nicety for later once the AI editor exists: it is what makes AI edits and hand edits
+safe together (`roadmap-ai-editor.md` A4). Without it, an AI-made layout is unwrapped and lost on
+export the first time an author fixes a typo by hand. Until it exists, a guard in the host: when
+`schema-gaps` reports content the editor cannot hold, say so and do not save over the item
+silently.
+
+For the authors (people used to Word), an island must explain itself: text they cannot click into
+and type in reads as a bug. A visible label ("Made with AI — ask AI to change this") and a click
+that opens the AI comment box on it. And keep islands few: every family the probes show as
+`unwrapped` and common in real items is a candidate for a real ProseMirror node instead.
 
 Decide before building:
 

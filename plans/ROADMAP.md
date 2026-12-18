@@ -22,7 +22,8 @@ qti-components' `plans/ROADMAP.md`). Updated 2026-12-18.
 - Unsupported content as a non-editable island (probes P4), once the probes show where it is
   needed. Decide first.
 - The authoring UI for kept content ([authoring-ui-for-kept-content.md](authoring-ui-for-kept-content.md)),
-  fed by the probes' coverage table (probes P3).
+  fed by the probes' coverage table (probes P3), and limited to what Word's ribbon offers: the
+  authors are people used to Word (`roadmap-ai-editor.md` → Who it is for).
 
 ## Roadmaps
 
