@@ -40,7 +40,8 @@ export const qtiGapTextNodeSpec: NodeSpec = {
     if (node.attrs.identifier) attrs.identifier = node.attrs.identifier;
     Object.assign(attrs, keptAttributes.domAttrs(node.attrs));
     if (node.attrs.matchMin > 0) attrs['match-min'] = String(node.attrs.matchMin);
-    if (node.attrs.matchMax > 1) attrs['match-max'] = String(node.attrs.matchMax);
+    // `match-max` is required on qti-gap-text (QTI 3.0 XSD), so it is written even at its default of 1.
+    attrs['match-max'] = String(node.attrs.matchMax);
     return ['qti-gap-text', attrs, 0];
   },
 };
