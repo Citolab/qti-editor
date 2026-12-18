@@ -1,3 +1,4 @@
+import { mathmlNodeSpec } from '@citolab/prose-extensions/mathml';
 import { nodes as basicNodes, marks as basicMarks } from 'prosemirror-schema-basic';
 
 import { qtiLayoutDivNodeSpec } from './qti-layout-div.js';
@@ -106,7 +107,14 @@ export const qtiBasicNodes = {
    * Same reasoning: author-written, read by the runtime, and dropped on import without a node. See
    * qti-shared-stimulus.ts.
    */
-  qtiSharedStimulus: qtiSharedStimulusNodeSpec
+  qtiSharedStimulus: qtiSharedStimulusNodeSpec,
+  /*
+   * `<math>`, as an inline atom holding the formula's MathML source. Without it every formula in a
+   * maths item was dropped on import — ProseMirror skips the elements it has no rule for, so only
+   * the bare digits and operators were left, run together as text. The interaction registry
+   * (`listInteractionSchemaNodeSpecs`) delivers the same spec object, so the ProseKit path has it too.
+   */
+  mathml: mathmlNodeSpec
 };
 
 /**
