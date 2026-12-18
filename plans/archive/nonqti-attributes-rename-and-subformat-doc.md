@@ -1,5 +1,8 @@
 # Plan: Rename `editorOnlyAttributes` → `nonQtiAttributes`, complete the audit, document the subformat
 
+> **Archived 2026-12-18.** Done (366f4476); renamed again to `strippedAttributes` (9b859b83). The contract is in `docs/roundtrip-format.md`.
+
+
 ## Why
 
 The editor stores extra authoring state on QTI interaction elements (e.g. `correct-response`, `score`, `case-sensitive`, `area-mappings`). These attributes are NOT defined by QTI 3.0. On compose/export they are stripped from the QTI element and mirrored as `data-*` attributes so the **itembody remains a single, valid-QTI source of truth** for editor-extended state.

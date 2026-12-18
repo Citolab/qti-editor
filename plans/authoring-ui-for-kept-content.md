@@ -27,7 +27,7 @@ This plan turns the inventory below into UI, starting with a menu that creates t
   abbreviation popover, a formula dialog) lives in a popover or the attributes panel, never in what
   the item renders.
 - **One model for attributes.** `editableAttributes` plus the value's type decides the field
-  (`plans/simplify-attributes-panel.md`). Where an attribute has a closed set of values (`format`,
+  (`plans/archive/simplify-attributes-panel.md`). Where an attribute has a closed set of values (`format`,
   `dir`), the set lives next to the node or mark spec, not in a panel config.
 - **Non-breaking, so `main`.** New commands, exports and metadata entries add to the API; nothing is
   removed or renamed.

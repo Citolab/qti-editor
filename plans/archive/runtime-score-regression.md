@@ -1,5 +1,8 @@
 # Plan: Runtime player regression — full kennisnet coverage
 
+> **Archived 2026-12-18.** Done for ITEM001–016; ITEM017 dropped with the associate interaction (#29).
+
+
 > This plan supersedes two earlier drafts (in git history). The key correction:
 > all assertions live in `*.regression.browser.test.ts` files using
 > `userEvent` from `vitest/browser` — verified that Storybook `play`

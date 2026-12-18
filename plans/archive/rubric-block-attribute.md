@@ -1,5 +1,8 @@
 # Plan: Promote `rubric-block` to a first-class non-QTI attribute
 
+> **Archived 2026-12-18.** Superseded: the model answer is a sibling `qtiRubricBlock` node, not an attribute.
+
+
 > **⚠️ Stale as of 2026-08-20 — Phase "legacy HTML migration" cannot be implemented as written.**
 >
 > This plan's legacy-item story rests on an HTML migration ladder that no longer exists.

@@ -1,5 +1,8 @@
 # Plan: Unify the two sources of truth for non-QTI attributes
 
+> **Archived 2026-12-18.** Done (fd19600d … 0cb99788), later refactored into `strippedAttributes`.
+
+
 ## Goal
 
 Today each non-QTI attribute is declared in **two** places that must be kept in sync by hand:

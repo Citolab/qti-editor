@@ -1,5 +1,8 @@
 # Plan: Split `qtiFromNode` into two packages — `qti-item-export` and `qti-test-export`
 
+> **Archived 2026-12-18.** Done (8ea5941b); the test and package half moved out with the app (9692c098, 3c4d5966).
+
+
 ## Why
 
 Today, a single function `qtiFromNode(node, context, mode)` exports both items and tests depending on a `'single' | 'multiple'` mode argument. This conflates two distinct artifacts:

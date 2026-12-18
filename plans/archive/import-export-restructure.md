@@ -1,5 +1,8 @@
 # Plan: Import/Export Restructure
 
+> **Archived 2026-12-18.** Done (fd13b9c1); the menu work moved to qti-editor-full-assessment, and the item-body markers were removed later.
+
+
 ## Goal
 
 Make the import and export menus match what the user actually does with them. The current export menu has two dev entries — "QTI test (XML) exporteren" and "Roundtrip XML exporteren" — that are misleading or useless. The current import menu pretends a test import exists. Fix both, and add an editor-origin marker (`data-lab-editor-version`) plus `data-identifier` / `data-title` mirrors on exported QTI item bodies so we can later detect whether an imported QTI3 file came from this editor.

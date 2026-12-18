@@ -566,7 +566,7 @@ chromium`.
   continued; it survives as a corrupt-marker recovery path (a stored `schemaVersion: 0` must still
   open, since `readPersistedDoc` promises to be safe with untrusted input) but now warns instead of
   logging `info`, and `ladder.browser.test.ts` asserts the JSON chain has no gaps. Two plans that
-  assumed the ladder — `rubric-block-attribute.md` and `import-detect-editor-origin.md` — carry
+  assumed the ladder — `archive/rubric-block-attribute.md` and `archive/import-detect-editor-origin.md` — carry
   dated banners saying what to do instead.
 - **The ladder's steps are now covered branch by branch.** `ladder.browser.test.ts` (49 tests) sits
   beside the corpus and divides the work with it: the corpus asks whether an old document still opens

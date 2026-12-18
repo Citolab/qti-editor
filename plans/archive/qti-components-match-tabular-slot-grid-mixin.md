@@ -1,5 +1,8 @@
 # Plan: Port slot-based CSS-grid tabular rendering into qti-components, as a mixin
 
+> **Archived 2026-12-18.** Done in qti-components (#184), inline in `QtiMatchInteraction`, not as a separate mixin.
+
+
 ## Goal
 
 Replace the internal `<table>` + `cloneNode` rendering in qti-components' `<qti-match-interaction class="qti-match-tabular">` with the **slot + CSS Grid + subgrid** approach proven in the editor:

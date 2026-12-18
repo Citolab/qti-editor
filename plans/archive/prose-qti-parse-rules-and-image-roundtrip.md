@@ -1,5 +1,8 @@
 # prose-qti: three parse/roundtrip bugs found while removing layout divs from Coco's samples
 
+> **Archived 2026-12-18.** Done, all four: #3 (the image) was fixed with option 1 in ed8ede6e.
+
+
 > **Status:** #1, #2 and #4 are **fixed**. #3 is still open and needs a decision — see its Options.
 >
 > After the fixes: `pnpm typecheck` clean across all packages + e2e, `pnpm test` 163 passed /

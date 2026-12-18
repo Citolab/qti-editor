@@ -1,5 +1,8 @@
 # Simplify the attributes panel: drop `fields`, drive everything from `editableAttributes` + value type
 
+> **Archived 2026-12-18.** Done (388cfbda).
+
+
 ## Goal
 
 Today there are **two attribute panels** in the editor, with diverging configuration models:

@@ -1,5 +1,8 @@
 # Choice interaction decorator — port into `packages/prose-qti`
 
+> **Archived 2026-12-18.** Done (#52, d5b8df99), and extended to every interaction's descriptor.
+
+
 ## Context
 
 `QTI-Editor-angular` has a working editor affordance for the choice interaction — a ProseMirror

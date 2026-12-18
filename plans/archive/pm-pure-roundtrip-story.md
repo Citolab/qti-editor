@@ -1,5 +1,8 @@
 # Plan: Pure-ProseMirror QTI Roundtrip Regression Story
 
+> **Archived 2026-12-18.** Done (0e0e557e); ITEM001's story is `apps/e2e/stories/item001-…regression.stories.ts`.
+
+
 ## Goal
 
 Two coupled outcomes:

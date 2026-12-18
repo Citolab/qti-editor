@@ -33,40 +33,22 @@ qti-components' `plans/ROADMAP.md`). Updated 2026-12-18.
 
 ## Plans in this folder
 
-Written before this roadmap, one per change. Their status is not checked yet: a plan that is done
-moves to `archive/` (as in qti-components), one that is still wanted gets a line in the TL;DR.
+Written before this roadmap, one per change. Checked against the code and git history on
+2026-12-18: four still hold open work, the other thirty are in [archive/](archive/), each with a
+line at the top saying what became of it (done, done in another form, moved to
+qti-editor-full-assessment, superseded or reversed).
 
-- [01-attribute-panel-refactor.md](01-attribute-panel-refactor.md) — attribute panel onto the ancestor-walker model
-- [align-drag-drop-affordances.md](align-drag-drop-affordances.md) — drag-drop affordances across four interactions
-- [align-qti-components-drag-drop-markup.md](align-qti-components-drag-drop-markup.md) — drag-drop markup in qti-components
-- [app-owned-schema-with-interaction-overrides.md](app-owned-schema-with-interaction-overrides.md) — app-owned schema, per-interaction overrides
-- [authoring-ui-for-kept-content.md](authoring-ui-for-kept-content.md) — menus that create what the schema keeps
-- [chip-removal-menu-and-order-context.md](chip-removal-menu-and-order-context.md) — chip removal menu, order in the correction context
-- [choice-interaction-decorator.md](choice-interaction-decorator.md) — choice decorator into `prose-qti`
-- [extract-qti-prosekit-app-to-coco.md](extract-qti-prosekit-app-to-coco.md) — app into QTI-Coco
-- [hottext-style-slimming.md](hottext-style-slimming.md) — hottext styles, `customStateSet`
-- [import-detect-editor-origin.md](import-detect-editor-origin.md) — editor origin on import
-- [import-export-restructure.md](import-export-restructure.md) — import/export restructure
-- [inline-choice-subgrid-autosize.md](inline-choice-subgrid-autosize.md) — inline-choice trigger sizing (applied)
-- [nonqti-attributes-rename-and-subformat-doc.md](nonqti-attributes-rename-and-subformat-doc.md) — `nonQtiAttributes`, the subformat doc
-- [pm-pure-roundtrip-story.md](pm-pure-roundtrip-story.md) — pure-ProseMirror roundtrip story
-- [prose-qti-parse-rules-and-image-roundtrip.md](prose-qti-parse-rules-and-image-roundtrip.md) — three parse/roundtrip bugs
-- [qti-attributes-kept-as-authored.md](qti-attributes-kept-as-authored.md) — attributes kept as authored
-- [qti-components-match-tabular-shadow-styles-handshake.md](qti-components-match-tabular-shadow-styles-handshake.md) — tabular match, styles handshake
-- [qti-components-match-tabular-slot-grid-mixin.md](qti-components-match-tabular-slot-grid-mixin.md) — tabular match, slot-grid mixin
-- [qti-editor-match-interaction-merge.md](qti-editor-match-interaction-merge.md) — one mode-switching match element
-- [qti-match-tabular-nodeview-refactor.md](qti-match-tabular-nodeview-refactor.md) — tabular match NodeView
-- [qti-prosekit-fixed-header-trio.md](qti-prosekit-fixed-header-trio.md) — fixed header trio
-- [qti-prosekit-item-toolbar-coco-parity.md](qti-prosekit-item-toolbar-coco-parity.md) — item toolbar, Coco parity
-- [qti-rubric-block-element.md](qti-rubric-block-element.md) — standalone `qti-rubric-block`
-- [qti3-item-import.md](qti3-item-import.md) — `qti3-item-import`
-- [qti3-to-roundtrip-converter.md](qti3-to-roundtrip-converter.md) — in-repo QTI transformer
-- [replace-prosekit-flatlist-with-prosemirror-schema-list.md](replace-prosekit-flatlist-with-prosemirror-schema-list.md) — `prosemirror-schema-list`
-- [rubric-block-attribute.md](rubric-block-attribute.md) — `rubric-block` as a non-QTI attribute
-- [runtime-score-regression.md](runtime-score-regression.md) — runtime scoring, kennisnet coverage
-- [simplify-attributes-panel.md](simplify-attributes-panel.md) — attributes panel from `editableAttributes`
-- [split-qti-item-and-test-export.md](split-qti-item-and-test-export.md) — item and test export apart
-- [surface-silent-document-load-failures.md](surface-silent-document-load-failures.md) — load failures (complete through phase 7)
-- [toolbar-export-buttons-and-divider-metadata.md](toolbar-export-buttons-and-divider-metadata.md) — two export buttons, divider metadata
-- [toolbar-import-export-reorganize.md](toolbar-import-export-reorganize.md) — toolbar import/export
-- [unify-non-qti-attribute-metadata.md](unify-non-qti-attribute-metadata.md) — one source for non-QTI attributes
+| Plan | What is still open |
+| --- | --- |
+| [authoring-ui-for-kept-content.md](authoring-ui-for-kept-content.md) | All of it: no phase started, its five open questions unanswered |
+| [qti-attributes-kept-as-authored.md](qti-attributes-kept-as-authored.md) | The PRs are merged; open: a pass-through bag for unknown attributes, and reporting lost attributes (`schema-gaps` reports elements only) |
+| [qti-components-match-tabular-shadow-styles-handshake.md](qti-components-match-tabular-shadow-styles-handshake.md) | The shadow tree is upstream (#184); the editor still keeps its own copy of the tabular styles in `match-tabular.ts` instead of importing them |
+| [surface-silent-document-load-failures.md](surface-silent-document-load-failures.md) | Phases 0–7 done; its "What is left" list: silent attribute loss, a corpus that checks loading not content, unmarked unrepresentable content, the hand-kept `TRANSPARENT_WRAPPER_TAGS` |
+
+Small leftovers found in that check, for a later cleanup:
+
+- `packages/prose-qti/src/qti3-item-import/roundtrip-extended-text/index.ts` still hoists
+  `correct-response` onto the extended-text interaction, which its schema no longer reads; its
+  comment points to the archived `rubric-block-attribute.md`.
+- Stale comments: `apps/qti-example-editor/src/main.ts:13` ("per-name overrides") and
+  `packages/prose-qti/src/item-export/pm-qti-item.ts:21` (`@qti-editor/qti-test-export`).

@@ -1,5 +1,8 @@
 # Plan: Detect editor-origin on QTI3 import via `data-lab-editor-version`
 
+> **Archived 2026-12-18.** Built (fd13b9c1), then removed with its marker in 524b5a18. Import always runs the roundtrip transforms.
+
+
 > **⚠️ Stale as of 2026-08-20 — Phase 0 describes an import path that no longer exists.**
 >
 > Three of this plan's premises have since changed:

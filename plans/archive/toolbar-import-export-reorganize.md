@@ -1,5 +1,8 @@
 # Plan: Reorganize toolbar import/export
 
+> **Archived 2026-12-18.** Done (f211ec63), replaced the same day by toolbar-export-buttons-and-divider-metadata; app code, now external.
+
+
 ## Goal
 
 Replace the current flat `Import QTI` / `Export QTI` / `Export Package` buttons with:

@@ -1,5 +1,8 @@
 # Plan: Refactor `qti-match-interaction-tabular` editor — slot-based, marks-aware
 
+> **Archived 2026-12-18.** Superseded by the match merge (qti-editor-match-interaction-merge).
+
+
 ## Goal
 
 Replace the current Lit web component (`QtiMatchInteractionTabularEdit`) with a clean ProseMirror-native rendering that:

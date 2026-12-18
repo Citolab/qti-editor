@@ -1,5 +1,8 @@
 # Plan: App-owned schema topology with per-interaction overrides
 
+> **Archived 2026-12-18.** Built (22ca0035), then reversed on purpose in e8d728c7: the example app takes its schema from `@citolab/prose-qti/schema`.
+
+
 ## Goal
 
 ProseMirror schemas are designed to be **authored as one document** — content expressions, group memberships, and the doc topology only make sense when the whole shape is visible in one place. Today the schema is **assembled** from N interaction packages: each package exports a complete `NodeSpec` including `content` and `group`, and `prosemirror-qti.ts` merges them. That fragments exactly the part of the schema that has to be coherent.

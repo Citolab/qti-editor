@@ -1,5 +1,8 @@
 # Extract `qti-prosekit-app` into QTI-Coco and host it on App Service
 
+> **Archived 2026-12-18.** Superseded, not executed: the app moved to its own repository (3c4d5966, 2026-08-31).
+
+
 > **SUPERSEDED — not executed.** On 2026-08-31 the app was extracted to its own repository,
 > `qti-editor-full-assessment`, and kept on Firebase Hosting rather than becoming an app inside
 > QTI-Coco on Azure App Service. Two of the three reasons this plan gave for rejecting "a third

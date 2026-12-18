@@ -1,5 +1,8 @@
 # Plan: `@qti-editor/qti-transform` — in-repo chainable QTI transformer
 
+> **Archived 2026-12-18.** Superseded by qti3-item-import; never built.
+
+
 ## Goal
 
 Add a new in-repo package `@qti-editor/qti-transform` that provides a small chainable QTI 3.0 transformer pipeline (modeled on [`@citolab/qti-convert`'s `qti-transformer`](https://github.com/Citolab/qti-convert)) and ships the editor-specific transforms needed to make third-party QTI 3.0 items importable.

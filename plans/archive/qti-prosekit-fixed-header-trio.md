@@ -1,5 +1,8 @@
 # Fixed undeletable header trio in qti-prosekit-app
 
+> **Archived 2026-12-18.** Done (062e9787); the app, and the code, moved to qti-editor-full-assessment.
+
+
 Constrain every document in `apps/qti-prosekit-app` so its first three top-level children are, in order, ALWAYS present and undeletable:
 
 1. `heading` level 1 (title)

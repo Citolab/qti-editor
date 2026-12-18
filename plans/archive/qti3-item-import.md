@@ -1,5 +1,8 @@
 # Plan: `@citolab/prose-qti/qti3-item-import` — transform arbitrary QTI 3.0 items to roundtrip-format
 
+> **Archived 2026-12-18.** Done (c8ba2ab1), merged into prose-qti, and covers more interactions than planned.
+
+
 ## Goal
 
 Add a new in-repo package `@citolab/prose-qti/qti3-item-import` that takes a standard QTI 3.0 **item** XML (with `qti-response-declaration` and `qti-response-processing` blocks) and hoists the correct-response and score values onto the matching interaction elements as `correct-response="..."` and `score="..."` attributes. The output is then importable by the editor's existing `parseDOM` path.

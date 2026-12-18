@@ -1,5 +1,8 @@
 # Plan: Standalone `qti-rubric-block` element
 
+> **Archived 2026-12-18.** Done (686495e0, #38, #95): `packages/prose-qti/src/components/rubric-block/`.
+
+
 ## Goal
 
 Add a user-authorable, block-level `<qti-rubric-block>` PM node so authors can drop instruction/scoring/navigation rubrics anywhere in the item body. Required attrs: `use` (instructions | scoring | navigation), `view` (author | candidate | proctor | scorer | testConstructor | tutor). Body content lives inside a wire-level `<qti-content-body>` wrapper. **Out of scope:** the `qti-rubric-discretionary-placement` / `qti-rubric-inline` shared classes, `<qti-catalog-info>`, `ext:*` use values.

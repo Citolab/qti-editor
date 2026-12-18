@@ -1,5 +1,8 @@
 # Plan: Two-Button Export Toolbar + Per-Item Metadata on Divider
 
+> **Archived 2026-12-18.** Done (0a48423f); app code, now in qti-editor-full-assessment.
+
+
 ## Goal
 
 1. Replace the Export dropdown + standalone Export Package button with **two explicit toolbar buttons**:

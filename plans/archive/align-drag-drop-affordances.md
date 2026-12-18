@@ -1,5 +1,8 @@
 # Align drag-drop affordances across the four QTI interactions
 
+> **Archived 2026-12-18.** Done in another form: pending state through ElementInternals (`editor-states.css`, 03c03939), the shared `dummy-drag` chip. `<qti-edit-drop-slot>` was never built; the hover-only × was replaced by the chip menu.
+
+
 Unify the **pending state visual** and the **fake-drag chip** across `qti-match-interaction`, `qti-gap-match-interaction`, `qti-order-interaction`, `qti-associate-interaction`. Take styling cues from the existing `@qti-components/theme` runtime palette so the editor visually matches what authors see at runtime. Split the prosemirror-item app stylesheet into `app.css` (chrome) + `qti.css` (everything QTI) on the way through.
 
 **Architectural decision**: transient UI state is expressed via `ElementInternals.states` + the `:state(name)` CSS pseudo-class — **not** via DOM attributes. This makes it structurally impossible for editor-only state to leak into the serialized QTI XML (states aren't attributes, so neither ProseMirror's mutation observer nor `DOMSerializer` can see them). Where the drop target isn't already a custom element (order, associate render shadow `<div part="drop-list">`), wrap it in a new tiny `<qti-edit-drop-slot>` custom element so `:state()` applies uniformly.

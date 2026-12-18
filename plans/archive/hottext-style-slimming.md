@@ -1,5 +1,8 @@
 # Hottext interaction — style slimming + state via `customStateSet`
 
+> **Archived 2026-12-18.** Done (3ee130b2); the state is named `checked`.
+
+
 Lean the editor's `qti-hottext-interaction` on the light-DOM styling from `@qti-components/theme` (already wired in via `apps/qti-prosemirror-item/src/app.css:2`) and remove every styling rule the theme already covers.
 
 State is driven exclusively by `ElementInternals.states` (the `customStateSet` API) and matched in CSS via `:state(…)`. Drop the `[selected]` HTML attribute and the `data-correct-response` attribute affordances entirely — no attribute selectors anywhere.

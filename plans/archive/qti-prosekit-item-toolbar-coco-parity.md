@@ -1,5 +1,8 @@
 # qti-prosekit-item toolbar — coco parity
 
+> **Archived 2026-12-18.** Partial: phase 1 (text align) done; phases 2–4 not done and now belong to qti-editor-full-assessment. Phase 3 is obsolete (prose-ai removed in ad53f41d).
+
+
 Goal: re-shape the qti-prosekit-item toolbar so it mirrors the functional layout of the coco editor (https://coco.citolab.nl/editor). Specifically:
 
 - Keep the existing `qti-interaction-insert-menu` as the leftmost group — this is coco's **Bewerk** dropdown.

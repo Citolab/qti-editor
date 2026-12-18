@@ -1,5 +1,8 @@
 # Plan — Refactor attribute panel onto the prosemirror-item ancestor-walker model
 
+> **Archived 2026-12-18.** Done (02b3aa03, 388cfbda); the panel it targeted moved to qti-editor-full-assessment with the app. Its follow-up (drop the duplicate composer-metadata-form) belongs to that repo.
+
+
 ## Context & target
 
 The user has migrated `title` and `identifier` to be **document attributes on the prosemirror doc node** (already done in [apps/qti-prosemirror-item/src/schema.ts:58](apps/qti-prosemirror-item/src/schema.ts#L58); also defined for prosekit-item via [apps/qti-prosekit-app/src/extensions/basic-extension.ts:55-56](apps/qti-prosekit-app/src/extensions/basic-extension.ts#L55-L56)). The reference implementation of the desired panel is the plugin-based ancestor-walker in [apps/qti-prosemirror-item/src/attributes-panel-plugin.ts](apps/qti-prosemirror-item/src/attributes-panel-plugin.ts).

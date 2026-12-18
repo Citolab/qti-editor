@@ -1,5 +1,8 @@
 # Align drag-drop markup across qti-components interactions
 
+> **Archived 2026-12-18.** Done upstream in qti-components, under `part="drop"` rather than `drop-slot`.
+
+
 Sibling to [align-drag-drop-affordances.md](./align-drag-drop-affordances.md). That plan targets the **editor**; this one targets **qti-components** itself — unifying the shadow/light DOM contract across the five drag-drop interactions (`associate`, `match`, `order`, `gap-match`, `graphic-gap-match`).
 
 This is a **breaking** change for any third-party theme or host CSS that targets the existing part names or slot names. Treat as semver-major. Coordinate with the editor's Phase 6 — once part names converge, the editor's `::part(drag)` rules in Phase 6 can extend to the runtime's drop slot too without per-interaction branches.

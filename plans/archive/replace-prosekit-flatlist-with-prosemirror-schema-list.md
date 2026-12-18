@@ -1,5 +1,8 @@
 # Replace prosekit flat list with prosemirror-schema-list
 
+> **Archived 2026-12-18.** Done (3adda5f4, 7ee2eedb); lists may nest, unlike the plan.
+
+
 **Goal:** Remove `prosekit/extensions/list` (flat list, kind-attr + direct paragraph children) from the editor and adopt `prosemirror-schema-list` so the document model uses standard `bullet_list / ordered_list / list_item` nodes that serialize to ordinary `<ul><li>…</li></ul>` / `<ol><li>…</li></ol>` DOM.
 
 **Scope decisions (locked):**

@@ -1,5 +1,8 @@
 # Plan — Chip removal menu, and whether order joins the correction context
 
+> **Archived 2026-12-18.** Done: the chip menu (7a6b11e6) and order's correction context (ece806c3).
+
+
 ## Context
 
 Two pieces of work are on the table. They are **independent** — neither blocks the other — but they were

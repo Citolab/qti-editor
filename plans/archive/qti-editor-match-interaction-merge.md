@@ -1,5 +1,8 @@
 # Plan: Merge `<qti-match-interaction>` editor element into one mode-switching component
 
+> **Archived 2026-12-18.** Done (10989a86): one mode-switching `qti-match-interaction`.
+
+
 ## Goal
 
 Today the editor has **two separate custom elements** for the match interaction:

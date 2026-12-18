@@ -1,5 +1,8 @@
 # Plan — Size the editor's inline-choice trigger from its menu, with grid + subgrid
 
+> **Archived 2026-12-18.** Applied, then replaced in #71: a native popover sized by the upstream `MenuAutoSizeMixin`.
+
+
 **Status:** APPLIED and verified. The blocker is gone — qti-components `ac83402` deleted
 `qti-config-test-provider`, and the deps here are already bumped to it, so
 `item006-qti-inline-choice-interaction.regression` runs again (7/7 green).
