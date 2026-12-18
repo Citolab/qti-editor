@@ -1,5 +1,6 @@
-# Mirrors qti-components' release lane: changesets accumulate on main, and a human decides when
-# the set is worth a release. Nothing publishes on merge.
+# Mirrors qti-components' release lanes. On main, changesets accumulate and a human decides when
+# the set is worth a release: nothing publishes on merge. On next (changesets pre mode), every push
+# whose CI passed publishes the pending changesets as a prerelease under the `next` dist-tag.
 #
 # The FILENAME is load-bearing and must stay `release.yml`: npm trusted publishing binds a
 # package to a repository plus a workflow filename, and the OIDC exchange is rejected if the
@@ -9,6 +10,14 @@
 name: "Manual: release and publish packages (changesets)"
 
 on:
+  # `next` publishes a @next prerelease by itself once CI has passed on a push to it, as in
+  # qti-components. workflow_run always runs the workflow file from the default branch, so this lives
+  # on main. The release commit is `[skip ci]`: it starts no CI run, so it cannot start another
+  # release. `main` still releases only by hand (workflow_dispatch).
+  workflow_run:
+    workflows: ['CI: push-quality']
+    types: [completed]
+    branches: [next]
   workflow_dispatch:
     inputs:
       branch:
@@ -27,15 +36,25 @@ permissions:
   pull-requests: write
   id-token: write
 
+# Two merges to next in a row must not version and publish at the same time.
+concurrency:
+  group: release-${{ github.event.workflow_run.head_branch || inputs.branch || 'main' }}
+  cancel-in-progress: false
+
+env:
+  RELEASE_BRANCH: ${{ github.event.workflow_run.head_branch || inputs.branch || 'main' }}
+
 jobs:
   release:
+    # Automatic runs: only a push to next whose CI succeeded. Manual runs always go through.
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v5
         with:
           token: ${{ secrets.RELEASE_BOT_TOKEN || secrets.GITHUB_TOKEN }}
-          ref: ${{ inputs.branch || 'main' }}
+          ref: ${{ env.RELEASE_BRANCH }}
           fetch-depth: 0
 
       - name: Install pnpm
@@ -66,6 +85,8 @@ jobs:
 
       - name: Configure git for release commit
         run: |
+          # This identity and the release commit subject below are what tools/changesets/changeset-pre-dir.mjs
+          # (RELEASE_COMMIT) lets through under .changeset/pre/; change them together.
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
@@ -75,33 +96,49 @@ jobs:
       # repo @citolab/prose-qti depends on @citolab/prose-extensions through `dependencies`
       # (`workspace:*`), which Changesets bumps natively. See .changeset/README.md.
 
+      # Runs for dry-run and for real. A stable release only comes from main, a prerelease only from
+      # a branch in changesets pre mode (next); anything else would publish to the wrong dist-tag.
+      - name: Check the release lane
+        run: node tools/changesets/check-release-lane.mjs "${{ env.RELEASE_BRANCH }}"
+
       - name: Dry-run release status
         if: ${{ inputs.dry_run }}
         run: |
-          if ls .changeset/*.md >/dev/null 2>&1; then
-            pnpm run changeset:status
+          # README.md lives in .changeset/ but is not a changeset. `--since` names the branch being
+          # released: without it changeset status runs `git merge-base main HEAD`, and a checkout of
+          # next has no local main to compare against.
+          if ls .changeset/*.md 2>/dev/null | grep -qv 'README\.md'; then
+            pnpm exec changeset status --since="origin/${{ env.RELEASE_BRANCH }}"
           else
             echo "No pending changesets."
           fi
 
-      - name: Dry-run version preview (snapshot)
+      - name: Dry-run version preview
         if: ${{ inputs.dry_run }}
         env:
           # @changesets/changelog-github resolves PR and author links through the API,
           # so the preview needs the same token the real version step uses.
           GITHUB_TOKEN: ${{ secrets.RELEASE_BOT_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
-          if ! ls .changeset/*.md >/dev/null 2>&1; then
+          if ! ls .changeset/*.md 2>/dev/null | grep -qv 'README\.md'; then
             exit 0
           fi
 
-          pnpm exec changeset version --snapshot dryrun
+          if [ -f .changeset/pre.json ]; then
+            # `--snapshot` is refused in pre mode ("Snapshot release is not allowed in pre mode"), so
+            # preview the real prerelease versioning (e.g. 2.0.0-next.1) instead.
+            pnpm exec changeset version
+          else
+            pnpm exec changeset version --snapshot dryrun
+          fi
 
           echo "Preview of version/changelog changes:"
           git --no-pager diff -- .changeset packages || true
 
-          # Revert preview mutations; dry-run should not leave repository changes behind.
+          # Revert preview mutations; dry-run should not leave repository changes behind. Pre mode
+          # also writes new files under .changeset/pre/, which checkout does not remove.
           git checkout -- .changeset packages
+          git clean -fdq .changeset
 
       - name: Apply changeset versions
         id: version
@@ -151,8 +188,11 @@ jobs:
       # 3.0.1 reads `response.info.versions` in getUnpublishedPackages without checking it exists,
       # and its pnpm code path can return a response that has no `versions` array. The step below
       # publishes through tools/publish-if-needed.mjs, which is idempotent and skips versions
-      # already on npm, and tags come from `changeset:tag`. This repo is not in changesets
-      # pre-release mode, so there are no dist-tags for it to get right.
+      # already on npm, and tags come from `changeset:tag`.
+      #
+      # On next, changesets is in pre mode and `.changeset/pre.json` names the dist-tag:
+      # tools/publish-if-needed.mjs reads it and publishes with `--tag`, so a prerelease never lands
+      # on `latest`.
       - name: Publish packages to npm
         if: ${{ !inputs.dry_run && steps.version.outputs.has_changes == 'true' }}
         shell: bash
@@ -196,4 +236,7 @@ jobs:
           fi
 
           notes=$(node tools/changesets/release-notes.mjs packages/prose-qti "$version")
-          gh release create "$tag" --title "@citolab/prose-qti ${version}" --notes "$notes"
+          flags=""
+          # A prerelease (2.0.0-next.1) must not become the repository's "latest release".
+          case "$version" in *-*) flags="--prerelease --latest=false" ;; esac
+          gh release create "$tag" --title "@citolab/prose-qti ${version}" --notes "$notes" $flags
