@@ -1,5 +1,5 @@
 /**
- * `class`, `id`, `lang` and `xml:lang` on item content survive a full item load → save, in both
+ * `class`, `id`, `lang`, `xml:lang` and `title` on item content survive a full item load → save, in both
  * schemas: `createQtiSchema()` (the roundtrip schema, and the Node conversion's) and the ProseKit one
  * (`defineQtiExtension()`: `@citolab/prose-extensions`' basic extension plus every interaction).
  *
@@ -226,7 +226,7 @@ describe('the editor view and the HTML form', () => {
   });
 });
 
-test('both schemas give the same node types and every mark all four attributes', () => {
+test('both schemas give the same node types and every mark all five attributes', () => {
   const PROSEKIT_NAMES: Record<string, string> = { table_row: 'tableRow', table_cell: 'tableCell', table_header: 'tableHeaderCell' };
   const names = Object.keys(GLOBAL_ATTRS);
   const carriers = (schema: Schema, nameOf: (name: string) => string) =>

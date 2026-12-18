@@ -2,7 +2,7 @@ import { withGlobalAttrs } from '@citolab/prose-extensions/html-schema';
 
 import type { DOMOutputSpec, NodeSpec } from 'prosemirror-model';
 
-// `class`, `id`, `lang` and `xml:lang`, in both schemas: see `global-attrs.ts` in prose-extensions.
+// `class`, `id`, `lang`, `xml:lang` and `title`, in both schemas: see `global-attrs.ts` in prose-extensions.
 export const qtiPromptNodeSpec: NodeSpec = withGlobalAttrs({
   content: 'qtiPromptParagraph',
   placeholder: 'Enter the question or instruction…',

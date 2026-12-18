@@ -102,7 +102,7 @@ limitation rather than a bug.
 ## Content attributes
 
 Item content — paragraphs, headings, lists, tables, images, marks, spans, and the prompt and choice
-paragraphs inside interactions — keeps `class`, `id`, `lang` and `xml:lang`, the global attributes
+paragraphs inside interactions — keeps `class`, `id`, `lang`, `xml:lang` and `title`, the global attributes
 QTI 3 gives every content element. They are plain QTI, not authoring attributes: export writes them
 as they are, and nothing strips or reconstructs them.
 

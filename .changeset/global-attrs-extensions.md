@@ -2,15 +2,15 @@
 '@citolab/prose-extensions': minor
 ---
 
-Keep `class`, `id`, `lang` and `xml:lang` on item content. Before, all four were dropped on load, so
+Keep `class`, `id`, `lang`, `xml:lang` and `title` on item content. Before, all five were dropped on load, so
 `<p class="qti-align-center">` came back as a bare `<p>`, and a language set with `xml:lang` or
 `lang` was gone. An element without them serialises exactly as before.
 
-- `./html-schema`: `withGlobalAttrs(spec)` / `withGlobalAttrsOn(specs)` add the four attributes to
+- `./html-schema`: `withGlobalAttrs(spec)` / `withGlobalAttrsOn(specs)` add the five attributes to
   plain ProseMirror specs, applied to one list of node and mark types (`GLOBAL_ATTR_NODES`,
   `GLOBAL_ATTR_MARKS`). `lang` and `xml:lang` are separate attributes, and each is written back as
   the attribute it was read from; `xml:lang` is written in the XML namespace.
-- `./html-schema`: a `span` mark for a `<span>` with any of the four, matched on those attributes,
+- `./html-schema`: a `span` mark for a `<span>` with any of the five, matched on those attributes,
   so a bare span is still unwrapped and still reported by `schema-gaps`. It is ranked outside every
   other content mark.
 - `./html-schema`: `createUniqueIdsPlugin()` clears an id that an edit copied (Enter in the middle

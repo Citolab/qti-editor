@@ -10,7 +10,7 @@ import type {
 } from 'prosemirror-model';
 
 /**
- * `class`, `id`, `lang` and `xml:lang` — the global attributes QTI 3 gives every content element
+ * `class`, `id`, `lang`, `xml:lang` and `title` — the global attributes QTI 3 gives every content element
  * (`BaseSequenceXBaseDType` in the XSD) — as node and mark attributes, so an item keeps them through
  * load → save.
  *
@@ -27,6 +27,13 @@ import type {
  * HTML DOM the browser reads it as the element's language, as it does `lang`. The parser reads it as
  * the literal `xml:lang` attribute an HTML DOM has (prose-qti's import keeps that name, and HTML
  * written from the editor carries it), or in the XML namespace.
+ *
+ * ## `title`
+ *
+ * Not in the XSD's group: QTI 3 names `title` only on `bdo`. Every content element also takes any
+ * other attribute (`extensionAnyTypeLax.Attr`), so `title` is valid on all of them, and HTML gives
+ * it to every element. It is kept because some elements mean little without it: an `<abbr>`'s
+ * `title` is its expansion, and on an image or a link it is the tooltip the author wrote.
  *
  * `null` means "no attribute", so an element without them serialises exactly as before.
  *
@@ -47,6 +54,7 @@ export const GLOBAL_ATTRS = {
   id: 'id',
   lang: 'lang',
   xmlLang: 'xml:lang',
+  title: 'title',
 } as const;
 
 export type GlobalAttrName = keyof typeof GLOBAL_ATTRS;

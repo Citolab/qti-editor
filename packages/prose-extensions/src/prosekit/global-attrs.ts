@@ -26,10 +26,10 @@ import {
  * ProseKit only. `class`, `lang` and `xml:lang` are: Enter at the end of a centred or English
  * paragraph gives another one. `id` is not, since an id is unique; `splittable` only governs Enter
  * at the end of a block, so the unique-ids plugin ({@link defineUniqueIds}) clears an id a split in
- * the middle or a paste copies.
+ * the middle or a paste copies. `title` is not either: it describes the element it is on.
  */
 
-const NAMES: readonly GlobalAttrName[] = ['class', 'id', 'lang', 'xmlLang']
+const NAMES: readonly GlobalAttrName[] = ['class', 'id', 'lang', 'xmlLang', 'title']
 const SPLITTABLE: ReadonlySet<GlobalAttrName> = new Set(['class', 'lang', 'xmlLang'])
 
 export type NodeGlobalAttrsExtension<NodeName extends string> = Extension<{

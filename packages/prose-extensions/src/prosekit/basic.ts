@@ -166,7 +166,8 @@ function defineQtiImage(): ImageExtension {
             if (typeof element === 'string') return { src: null }
             return {
               src: element.getAttribute('src') || null,
-              alt: element.getAttribute('alt') || null,
+              // Not `|| null`: `alt=""` marks the image as decorative and QTI requires `alt` on `img`.
+              alt: element.getAttribute('alt'),
               title: element.getAttribute('title') || null,
               width: element.getAttribute('width') || null,
               height: element.getAttribute('height') || null,
@@ -310,7 +311,7 @@ export function defineBasicExtension(options?: BasicExtensionOptions): BasicExte
     defineStrong(),
     // After em/strong, so it ranks before them: a span is written outside them. See `span.ts`.
     defineMarkSpec<'span', GlobalAttrs>({ name: 'span', ...spanMarkSpec }),
-    // `class`, `id`, `lang` and `xml:lang` on the nodes and marks above whose spec is not ours to
+    // `class`, `id`, `lang`, `xml:lang` and `title` on the nodes and marks above whose spec is not ours to
     // set; the phrasing marks and the span carry them in their specs. See `global-attrs.ts`.
     ...GLOBAL_ATTR_NODE_TYPES.map(type => defineNodeGlobalAttrs(type)),
     ...GLOBAL_ATTR_MARK_TYPES.map(type => defineMarkGlobalAttrs(type)),

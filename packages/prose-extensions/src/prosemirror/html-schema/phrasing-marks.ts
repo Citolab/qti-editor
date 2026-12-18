@@ -41,7 +41,8 @@ import type { Attrs, DOMOutputSpec, Mark, MarkSpec } from 'prosemirror-model';
  *
  * The global ones every mark here has (`class`, `id`, `lang`, `xml:lang`; see `global-attrs.ts`),
  * plus the ones the XSD gives the element itself: `cite` on `q`, `dir` on `bdo` and `bdi` (without it
- * `bdo` means nothing), `title` on `bdo`.
+ * `bdo` means nothing). `title`, which the XSD also names on `bdo`, is one of the global attributes
+ * every mark has (`global-attrs.ts`).
  */
 
 /** The phrasing elements kept as marks, in schema (nesting) order. */
@@ -70,7 +71,7 @@ export type PhrasingMarkTag = (typeof PHRASING_MARK_TAGS)[number];
 /** The element's own attributes (beyond the global ones) that each mark keeps. */
 const OWN_ATTRS: Partial<Record<PhrasingMarkTag, readonly string[]>> = {
   q: ['cite'],
-  bdo: ['dir', 'title'],
+  bdo: ['dir'],
   bdi: ['dir'],
 };
 

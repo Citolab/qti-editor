@@ -2,7 +2,7 @@
 '@citolab/prose-qti': minor
 ---
 
-`createQtiSchema()` (and `qtiBasicNodes` / `qtiBasicMarks`) keeps `class`, `id`, `lang` and `xml:lang`
+`createQtiSchema()` (and `qtiBasicNodes` / `qtiBasicMarks`) keeps `class`, `id`, `lang`, `xml:lang` and `title`
 on item content, like the ProseKit schema: paragraphs, headings, lists, images, tables, the marks
 and a new `span` mark. So do `qti-prompt`, the paragraphs in a prompt or a choice, and
 `qti-simple-match-set`, in both schemas. The corpus keeps two classes it used to lose (ITEM008's and

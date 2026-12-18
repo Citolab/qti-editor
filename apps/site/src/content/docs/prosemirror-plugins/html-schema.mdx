@@ -20,7 +20,7 @@ pnpm add @citolab/prose-extensions
 
 ## Global attributes
 
-`class`, `id`, `lang` and `xml:lang` are the attributes QTI 3 gives every content element. Without
+`class`, `id`, `lang`, `xml:lang` and `title` are the attributes QTI 3 gives every content element. Without
 an attribute to hold them, ProseMirror's parser drops them on load. `withGlobalAttrs(spec)` returns a
 copy of a node or mark spec that keeps them; `withGlobalAttrsOn(specs)` does that for every entry of
 a `nodes` or `marks` object that `GLOBAL_ATTR_NODES` / `GLOBAL_ATTR_MARKS` names:
