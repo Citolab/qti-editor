@@ -380,3 +380,59 @@ QTI wants a choice identifier unique within the item, but the XSD cannot enforce
 
 - **Resolution**: `importXmlAsHtml` now returns `Node | null` and only text and CDATA sections become text nodes; comments and processing instructions return `null` and are skipped by their parent's append loop.
 - **Where to look**: `packages/prose-qti/src/components/shared/roundtrip-xml-to-pm.ts` (`importXmlAsHtml`); `roundtrip-xml-to-pm.browser.test.ts` for the comment-between-blocks, comment-inside-a-paragraph, processing-instruction, and CDATA-still-text cases, plus the export-side assertion that the comment text never reappears.
+
+## 33. A table of gaps inside `qti-gap-match-interaction` is moved out of the interaction — **open**
+
+Found on 1EdTech's conformance item `gap-match-example-2.xml` (Q6, in `apps/e2e/stories/fixtures/qti-conformance/`). `qtiGapMatchInteraction` is `qtiPrompt? qtiGapText+ paragraph+`, so the item's `<div><table>` holding the eight `qti-gap`s cannot be placed inside the interaction: the parser closes the interaction and puts the table after it. The exported item has an interaction with gap texts and no gaps, and gaps outside any interaction. This is not new and not about MathML: it happens on `main` too.
+
+- **Test handling**: `apps/e2e/stories/mathml-conformance.browser.test.ts` pins it as `test.fails('keeps the gaps inside the interaction')`, which flips to a failure once the content model admits it.
+- **Fix**: widen the interaction's content to the block content QTI allows there (tables, divs, lists), with `paragraph` still named first so the filler does not change.
+
+## 34. Formulas in interaction text: the edit components show text where the runtime shows MathML — **partly fixed**
+
+`qti-inline-choice`, `qti-hottext` and `qti-gap-text` now hold a `mathml` node. Each renders its content through a `<slot>`, so the formula shows as MathML where it sits. Two places in the edit components copy text instead of nodes:
+
+- The `qti-inline-choice-interaction` trigger showed the correct choice's `textContent` (½ as "12"). **Fixed**: for a choice that holds a `<math>`, it now renders copies of the choice's nodes, as the runtime's trigger does.
+- A filled `qti-gap` in the gap-match edit view labels its chip with the dragged gap text's `textContent` (`CorrectionState.labelOf` returns a string), so a formula chip reads as its digits. **Open**. Fixing it means changing the correction context's label from a string to content, which every drop-target consumer reads.
+- Playwright's text engine does not match the text of a MathML formula (`getByText('a=c')` and a whitespace-tolerant pattern both time out in the runtime iframe), so the Q12 runtime test selects the choice by `identifier`.
+
+## 35. A table caption is carried and exported, but neither shown nor editable — **open**
+
+`tableCaptionSpec` (`packages/prose-extensions/src/prosemirror/html-schema/table-caption.ts`) keeps a `<caption>` as the table node's `caption` attribute and writes it back from `toDOM`. An editor that renders tables with prosemirror-tables' `columnResizing` plugin — ProseKit's `defineTable()` installs it, and so does the example editor — never calls that `toDOM`: its `TableView` builds the `<table>` itself. The caption therefore survives import and export but is not on screen while editing, and there is no UI to change it. Markup inside a caption (`<em>`, a link) is flattened to its text on import; `findUnrepresentableElements` reports each such element (`data.insideSkipped: 'caption'`), so the loss is visible.
+
+- **Fix**: a `TableView` subclass that renders the caption, or an attributes-panel field for it in the host. Neither is in this repo.
+- **Where to look**: `packages/prose-extensions/src/prosemirror/html-schema/table-caption.ts`; `packages/prose-qti/src/schema/table-caption.browser.test.ts`.
+
+## 30. `formatXml` breaks lines inside inline content, so nested marks gain a marked space — **open**
+
+`formatXml` (`packages/prose-qti/src/core/composer/index.ts`), which `pmToQti3` / `exportItemXml` run by default, inserts a newline between *any* two adjacent tags: `<p><strong><b>a</b></strong> c</p>` is written as `<strong>⏎<b>a</b>⏎</strong>`. On re-import that line break is inline whitespace inside `<strong>`, so the space after `a` comes back **inside** the strong mark — a second round trip is not equal to the first. Found while pinning the phrasing marks' round trip (`packages/prose-qti/src/schema/phrasing-marks.browser.test.ts`), but it already happens to `<strong><em>…</em></strong>`.
+
+- **Test handling**: the phrasing-marks stability test exports with `{ format: false }` and says why; the per-mark tests ignore whitespace-only text.
+- **Fix**: `formatXml` should not indent inside mixed content (any element with a non-whitespace text child), or the export should skip formatting the item body.
+
+## 31. The two schemas nest `em` and `strong` in opposite orders — **open**
+
+A plain `Schema` ranks marks in the order its `marks` object lists them; ProseKit ranks a later registration higher. `qtiBasicMarks` lists `em, strong` and `defineBasicExtension` registers `defineEm(), defineStrong()`, so the roundtrip schema writes `<em><strong>x</strong></em>` and the ProseKit schema writes `<strong><em>x</em></strong>` for the same document. The phrasing marks (`code` and `PHRASING_MARK_TAGS`) are registered so both schemas agree on them (see `packages/prose-extensions/src/prosekit/phrasing-marks.ts`); `em` / `strong` were left alone because changing either order changes existing exports.
+
+- **Where to look**: `packages/prose-qti/src/schema/phrasing-marks.browser.test.ts` ("both schemas rank these marks the same").
+
+## 32. The ProseKit base drops `<a>` and `<br>`; the roundtrip schema keeps both — **open**
+
+`createQtiSchema()` takes prosemirror-schema-basic's `link` mark and `hard_break` node. `defineBasicExtension()` has neither: an imported `<a href>` keeps its text and loses the link, and a `<br>` is dropped. Both are QTI 3 phrasing content (`HTMLTextDType`). Found while checking the phrasing marks against the XSD. The `schema-gaps` scan does report both, so the loss is not silent.
+
+- **Why not fixed with the phrasing marks**: hosts add ProseKit's own `defineLink()` / `defineHardBreak()` (named `link` / `hardBreak`, with commands and keymaps), and a second `br` node in the base would make two nodes claim the tag, the way `sub` / `sup` now can (see [prosekit-divergences.md](prosekit-divergences.md)). Adding them to the base needs a decision about those hosts first.
+- **Where to look**: `packages/prose-extensions/src/prosekit/basic.ts`; `packages/prose-qti/src/schema/basic-qti-schema.ts`.
+
+## 33. linkedom's `getAttributeNS(XML_NS, 'lang')` returns a plain `lang` — **upstream** (linkedom)
+
+The Node conversion (`@citolab/prose-qti-node`) runs on linkedom. There `getAttributeNS` ignores the namespace: on `<p lang="de">` it returns `de` for the XML namespace's `lang` too, so a reader that used it to find `xml:lang` gave every `lang` an `xml:lang` twin on export (`<p lang="de" xml:lang="de">`). Found by the Node test for content languages; the browser is unaffected.
+
+- **Resolution**: `readGlobalAttr` (`packages/prose-extensions/src/prosemirror/html-schema/global-attrs.ts`) reads the literal `xml:lang` attribute, then looks for an attribute whose `namespaceURI` is the XML namespace, and never calls `getAttributeNS`.
+- **Where to look**: `packages/prose-qti-node/src/node-conversion.node.test.ts` ("global attributes on content").
+
+## 36. Under the qti-components 10 theme, `findByShadowRole` names the inline-choice trigger wrongly — **upstream** (dom-accessibility-api)
+
+Theme 3 gives the inline-choice trigger's `[part=value]::before` the content `"\200B" / ""`: a zero-width space with empty alt text, so the trigger keeps its line height when it shows nothing. Playwright honours the alt text and names the button after its value (`hoger`). dom-accessibility-api, which `shadow-dom-testing-library` uses, reads the whole declaration as text and names it `" / "hoger`. Handing that element to `userEvent.click` makes vitest build a locator from that name, which matches nothing, and the click times out. Found when the attributes-panel test from #94 first ran on the qti-components 10 lane.
+
+- **Resolution**: click the trigger through `page.getByRole('button', { name, expanded })`, which Playwright resolves itself, piercing the shadow root.
+- **Where to look**: `apps/e2e/stories/item006-qti-inline-choice-interaction.regression.browser.test.ts` ("attributes panel renders qti-inline-choice identifier read-only …").

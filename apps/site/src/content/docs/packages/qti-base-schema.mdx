@@ -17,12 +17,22 @@ Use this package when you build your ProseMirror `Schema` by hand (see the [Type
 
 ## What it provides
 
-- `qtiBasicNodes` — `prosemirror-schema-basic`'s node specs with the `image` node's `parseDOM`/`toDOM` replaced to round-trip `width`/`height`, plus a `qtiLayoutDiv` node for the QTI layout wrappers.
-- `qtiBasicMarks` — `prosemirror-schema-basic`'s marks, unchanged, re-exported for a single consistent import path.
+- `qtiBasicNodes` — `prosemirror-schema-basic`'s node specs with the `image` node's `parseDOM`/`toDOM` replaced to round-trip `width`/`height`, plus a `qtiLayoutDiv` node for the QTI layout wrappers, a `qtiSharedStimulus` node for the shared-stimulus placeholder and a `mathml` node for `<math>` formulas. Every node also keeps `class`, `id`, `lang`, `xml:lang` and `title` (see [HTML Schema](/docs/prosemirror-plugins/html-schema/#global-attributes)).
+- `qtiBasicMarks` — `prosemirror-schema-basic`'s marks, with the same five attributes, a `span` mark for a `<span>` that carries any of them, plus one mark per QTI 3 phrasing element it lacks (`b`, `i`, `small`, `big`, `tt`, `abbr`, `acronym`, `cite`, `dfn`, `kbd`, `samp`, `var`, `q`, `sub`, `sup`, `bdo`, `bdi`) from `@citolab/prose-extensions/html-schema`, so those elements survive an import instead of being unwrapped.
 - `qtiLayoutDivLockPlugin` — an optional ProseMirror plugin that keeps `qtiLayoutDiv` wrappers from being added or removed by editing. Not included automatically; add it to your plugin list.
 - `qtiPasteRescuePlugin` — an optional ProseMirror plugin that fixes up a multi-block paste landing in a slot that only holds one block. Not included automatically; add it to your plugin list.
 
-Nothing is removed from `prosemirror-schema-basic` — one node is overridden and one is added.
+Nothing is removed from `prosemirror-schema-basic` — one node is overridden and three are added.
+
+## Formulas (`mathml`)
+
+`qtiBasicNodes.mathml` keeps a `<math>` element whole, as an inline atom holding the formula's MathML as its `source` attribute. Without it, a maths item lost every formula on import: ProseMirror skips elements it has no rule for, so only their digits and operators were left, run together as text. The formula renders as real MathML in the editor and is exported in the MathML namespace, with `xmlns="http://www.w3.org/1998/Math/MathML"` on `<math>`. It is not edited in the text; change its source instead.
+
+A formula is held in running text and in every interaction text that can carry one: the choice and prompt paragraphs (`(text | image | mathml)*`), `qti-simple-associable-choice` (`inline*`), and `qti-inline-choice`, `qti-hottext` and `qti-gap-text` (`(text | mathml)*`).
+
+The node also comes with the interactions. `listInteractionSchemaNodeSpecs()` (and so `defineQtiInteractionsExtension()` and `defineQtiExtension()`) includes `mathml` for any selection, so a host that composes its own base gets it without adding it. A schema that lists the interaction node specs by hand, as in the example below, must define it, as it must define `image`.
+
+In the editor, add `createMathmlNodeViewPlugin()` from `@citolab/prose-extensions/mathml`; `listInteractionPluginFactories()` includes it. A MathML element has no `contentEditable` or `draggable` property, so without the plugin's wrapper the browser lets the caret into the formula and it cannot be dragged.
 
 ## Layout wrappers (`qtiLayoutDiv`)
 
@@ -49,6 +59,18 @@ view.dispatch(tr.setMeta(QTI_LAYOUT_DIV_UNLOCK_META, true));
 ```
 
 Undo from another history — y-prosemirror's undo manager, for example — is not recognised, and is rejected when it changes the number of wrappers.
+
+## Shared-stimulus placeholder (`qtiSharedStimulus`)
+
+`<div class="qti-shared-stimulus" data-stimulus-idref="Stimulus1"></div>` marks where the player puts the shared text an item's `<qti-assessment-stimulus-ref identifier="Stimulus1">` points at. This is a qti-components runtime convention rather than QTI-spec vocabulary: `qti-assessment-stimulus-ref` looks up `[data-stimulus-idref]` in its item, empties it and loads the stimulus into it.
+
+The div is empty in the item, so the node is an atom. Only an empty `div[data-stimulus-idref]` matches. The attribute also appears on elements that have content, such as a Cito dialog trigger wrapping an image, and an atom would delete that content, so those elements are left to the other rules. `stimulusIdref`, `class`, `id` and any other `data-*` attribute are written back as they were read. Nothing inserts one; it arrives from imported QTI and can be moved or deleted like any block. `data-stimulus-idref` is required, which keeps the node out of ProseMirror's filler lookups: an empty document or a new table cell still fills with a paragraph.
+
+In the editor, `core-css.css` draws the empty slot as a dashed box labelled with its identifier, so an author can see what they are selecting. Set `--qti-edit-shared-stimulus-label` to translate the label.
+
+ProseKit hosts get it from `defineQtiExtension()`. A host composing its own base adds `defineQtiBaseNodesExtension()` from `@citolab/prose-qti/integration/interactions/prosekit`, which brings the layout wrappers (`qtiLayoutDiv`) as well.
+
+The `<qti-assessment-stimulus-ref>` itself sits outside the item body, so like the item's other declarations it is the host's to keep when it writes the item back.
 
 ## Paste rescue (`qtiPasteRescuePlugin`)
 
@@ -88,6 +110,7 @@ export const appSchema = new Schema({
     paragraph: { ...qtiBasicNodes.paragraph, content: 'inline*', group: 'block richtext' },
     text:      qtiBasicNodes.text,
     image:     qtiBasicNodes.image,
+    mathml:    qtiBasicNodes.mathml,
 
     // QTI interactions
     qtiChoiceInteraction: { ...qtiChoiceInteractionNodeSpec },
@@ -100,4 +123,4 @@ Only the node names you list in the `nodes` object end up in the schema — `qti
 ## Notes
 
 - `blockquote` is included, along with `horizontal_rule` and `code_block`. An earlier note here claimed QTI item bodies do not model `blockquote`; that was wrong. The QTI 3 implementation guide's own examples place `<blockquote>` inside `<qti-item-body>` (§3.2.3, §3.2.8), and `<hr>`, `<pre>` and `<code>` are permitted too. Dropping a node the format allows does not narrow a schema so much as silently discard an author's markup, since ProseMirror's parser omits what it cannot place rather than reporting it.
-- `qtiBasicMarks` is `prosemirror-schema-basic`'s `marks` object as-is — mark identity is unaffected, so `strong`/`em`/`code`/`link` are unchanged.
+- `qtiBasicMarks` keeps `prosemirror-schema-basic`'s `marks` as-is — `strong`/`em`/`code`/`link` are unchanged — and adds the phrasing marks after them. Each of those parses only its own tag and writes that tag back. `<b>` and `<i>` are kept as themselves rather than read as `strong` / `em`. `<u>`, `<s>` and `<mark>` are not QTI 3 elements, so no mark keeps them: they are unwrapped, and the [schema-gaps](/docs/prosemirror-plugins/schema-gaps/) scan reports them.
