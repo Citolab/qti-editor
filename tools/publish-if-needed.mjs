@@ -9,9 +9,10 @@
  * - It gives every package in `packages/*` one shared, auditable publish behavior.
  * - CI and local/manual release use the same logic, avoiding workflow-specific shell duplication.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const pkgPath = resolve(process.cwd(), 'package.json');
 const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
@@ -24,6 +25,22 @@ if (!name || !version) {
 
 const packageRef = `${name}@${version}`;
 const registry = 'https://registry.npmjs.org/';
+
+/*
+ * The dist-tag. On `next` changesets is in pre mode and `.changeset/pre.json` names the tag
+ * (`next`); without `--tag` npm would put the prerelease on `latest`, and every host installing
+ * the package without a range would get it. Read here rather than passed in, so no way of calling
+ * this script can forget it. A prerelease version outside pre mode has no tag to go to: refused.
+ */
+const preJsonPath = resolve(dirname(fileURLToPath(import.meta.url)), '../.changeset/pre.json');
+const distTag = existsSync(preJsonPath) ? JSON.parse(readFileSync(preJsonPath, 'utf8')).tag : null;
+
+if (!distTag && version.includes('-')) {
+  console.error(
+    `Refusing to publish ${packageRef}: it is a prerelease, and changesets is not in pre mode, so it would go to the latest tag.`
+  );
+  process.exit(1);
+}
 
 function isTruthy(value) {
   return /^(1|true|yes|on)$/i.test(`${value ?? ''}`.trim());
@@ -81,9 +98,12 @@ if (!isNotFound) {
   process.exit(view.status ?? 1);
 }
 
-console.log(`Version not found in npm registry, publishing ${packageRef}.`);
+console.log(`Version not found in npm registry, publishing ${packageRef}${distTag ? ` under the ${distTag} tag` : ''}.`);
 
 const publishArgs = ['publish', '--access', 'public', '--ignore-scripts', '--no-git-checks'];
+if (distTag) {
+  publishArgs.push('--tag', distTag);
+}
 
 if (shouldUseProvenance()) {
   publishArgs.splice(1, 0, '--provenance');

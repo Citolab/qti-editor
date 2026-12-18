@@ -65,6 +65,10 @@ Three divergences from `prosemirror-schema-basic`, each of which was a bug:
 not ProseKit's numbers: the sample items use `width="100%"` as well as `width="250"`, and a numeric
 attribute drops the percentage.
 
+`alt` is read as-is, so `alt=""` stays `""` rather than becoming "no alt": it marks a decorative
+image, and the QTI 3.0 XSD requires `alt` on `img`. An absent `alt` stays absent — inventing `""`
+would claim the image is decorative.
+
 `imgSelectPoint` is deliberately NOT this node — see its note in `schema/notes.ts`. There the image
 is the response surface and its coordinates are the answer key, so it must not be draggable or
 editable the way a decorative image is.
@@ -91,6 +95,11 @@ question.
 (`packages/prose-extensions/src/prosekit/basic.ts`) — the identical fix as `defineQtiDoc` above, for
 the identical reason: the accepted node set is unchanged, only the filler preference changes.
 
+`defineQtiBaseNodesExtension()` (`@citolab/prose-qti/integration/interactions/prosekit`) registers
+`qtiLayoutDiv` with the same `(paragraph | block)+`. Its spec says `block+`, and ProseKit sorts that
+later registration first, so the first admitted type was the layout div itself and filling a column
+recursed until the stack overflowed.
+
 ### Gap cursor — reachable, but typing opens the wrong node
 
 `defineGapCursor()` gets ProseMirror's gap cursor into the extension union, but two more decisions
@@ -98,17 +107,20 @@ are still wrong by default for a schema with more than one textblock in its `blo
 
 **Reachability.** A gap cursor is only offered where `GapCursor.valid` guesses a textblock could go,
 and it guesses by reading `contentMatchAt(index).defaultType.isTextblock` — not by checking every
-admitted type. `qtiLayoutDivNodeSpec`'s `content: 'block+'` hits this: `defaultType` (the first
-admitted type with no required attributes) is `qtiItemDivider`, which is not a textblock, so the
-guess is no at every position even though `paragraph` is legitimately in `block`. Every interaction
-here is `isolating`, so this is also the *only* way to reach the collapsed space between two adjacent
-interactions — there is no fallback. The same failure hits any host `doc` whose own content
+admitted type. `qtiLayoutDivNodeSpec` used to say `content: 'block+'` and hit this: `defaultType`
+(the first admitted type with no required attributes) was `qtiItemDivider`, which is not a
+textblock, so the guess was no at every position even though `paragraph` is legitimately in `block`.
+Its content is now `(paragraph | block)+`, the same fix as `doc` and `tableCell` above, which makes
+`defaultType` a paragraph (and keeps an emptied column from filling with the wrong node). Every
+interaction here is `isolating`, so this is also the *only* way to reach the collapsed space between
+two adjacent interactions — there is no fallback. The same failure hits any host `doc` whose own content
 expression puts a non-textblock first (a locked-header layout opening with `heading`, say);
 `defineQtiDoc`'s `content: '(paragraph | block)+'` avoids it only because `paragraph` happens to be
 named first.
 
-**Replaced by** `allowGapCursor: true` on `qtiLayoutDivNodeSpec` (`packages/prose-qti/src/schema/qti-layout-div.ts`)
-— the override the library provides for exactly this, rather than giving `qtiItemDivider` a required
+**Replaced by** `allowGapCursor: true` on `qtiLayoutDivNodeSpec` (`packages/prose-qti/src/schema/qti-layout-div.ts`),
+kept explicit now that the content expression gets the guess right as well — the override the
+library provides for exactly this, rather than giving `qtiItemDivider` a required
 attribute to stop it winning `defaultType` (that default is also read by `createAndFill` and every
 auto-insertion path, so moving it to fix a cursor would be trading one bug for another). A host `doc`
 that rewrites the content expression needs the same `allowGapCursor: true` on its own `doc` spec; no
