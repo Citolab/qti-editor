@@ -81,6 +81,35 @@
 - Run full package build only when changes span multiple packages or shared contracts.
 - Prefer `pnpm lint:check` by default; use auto-fix only when explicitly requested.
 
+## Lanes
+Two lanes, as in qti-components (its `CLAUDE.md` → Working agreement):
+
+- **`main`** is the current major of the packages, on qti-components 9: fixes and non-breaking
+  features, always releasable. It releases by hand (`release.yml`, branch `main`) to npm `latest`.
+- **`next`** is the next major, on qti-components 10 (`next` dist-tag, pinned exactly in
+  `pnpm-workspace.yaml`): breaking changes and the work that needs qti-components 10. Changesets is
+  in pre mode there (`.changeset/pre.json`, tag `next`); every push whose CI passed publishes the
+  pending changesets as `2.0.0-next.N` under the npm `next` tag (`release.yml`, automatic).
+- Would it break a host of a published package (removed or renamed member, changed behaviour, a new
+  required import, a qti-components 10 dependency)? Then `next`.
+- Every push to `main` is merged into `next` automatically (`.github/workflows/sync-main-into-next.yml`).
+  On a conflict it opens a PR `main` → `next`: resolve it and merge with a merge commit, never squash.
+- One change: a worktree off the lane (`git worktree add -b fix/foo .claude/worktrees/fix-foo
+  origin/<lane>`, upstream unset; never switch branches in the root checkout), a PR into the same
+  lane with a conventional-commit title (the squash commit). Both lanes require the `ci` check
+  (rulesets "main" and "Next"); `main` also needs a review.
+- A change that touches only `docs/` needs no worktree and no PR on `next`: in the root checkout on
+  `next`, `git pull --ff-only origin next`, edit, commit, `git push origin next`.
+- A new changeset goes in `.changeset/`, never in `.changeset/pre/`: that folder holds the
+  changesets a `next.N` release already consumed, and only the release bot writes there (CI fails a
+  PR that adds a file there).
+- Guards: `.claude/hooks/guard-git.mjs` refuses commits in the root checkout on a lane (except the
+  docs-only commit on `next`) and every push to `main`; `.claude/settings.json` asks before
+  commit, push, PR and release, and denies publishing from a laptop. Husky runs lint-staged and VRT
+  on commit, commitlint on the message, and the whole-repo lint on push.
+- When 10.0 is stable: pins back to caret ranges, `pnpm exec changeset pre exit` on `next`, merge
+  `next` into `main`, release from `main`.
+
 ## Safety And Review
 - Do not use destructive git operations unless explicitly requested.
 - Do not revert unrelated working tree changes.
