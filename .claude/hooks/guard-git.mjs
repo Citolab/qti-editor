@@ -1,17 +1,17 @@
 /**
  * PreToolUse hook (Bash): keeps commits and pushes off the lanes (`main`, `next`). Work happens in
  * a worktree under `.claude/worktrees/` (AGENTS.md, "Lanes"), with one exception: a change that
- * touches only `docs/` is committed in the root checkout on `next` and pushed straight to
- * `origin next`, no PR (AGENTS.md, "Lanes"). Permission rules
+ * touches only `docs/` and `plans/` is committed in the root checkout on `next` and pushed
+ * straight to `origin next`, no PR (AGENTS.md, "Lanes"). Permission rules
  * cannot see the directory, the branch or the diff a command works on, so this is a hook.
  *
  * - `git commit` in the root checkout on `main`: refused.
  * - `git commit` in the root checkout on `next`: only when every tracked change, staged or not, is
- *   under `docs/` (so `-a` or a pathspec cannot commit anything else), and never `--amend`.
+ *   under `docs/` or `plans/` (so `-a` or a pathspec cannot commit anything else), and never `--amend`.
  * - `git push` whose refspec names `main`: refused (the deny rules in settings.json too).
  * - `git push` that reaches `next` (a refspec naming it, or a bare push in the root checkout on
  *   `next`): only `git push origin next` from the root checkout on `next`, when HEAD contains
- *   `origin/next` and every commit it adds touches only `docs/`.
+ *   `origin/next` and every commit it adds touches only `docs/` or `plans/`.
  * - `git push` in the root checkout on `main`: refused.
  *
  * The directory is the hook input's `cwd`, moved by every `cd <dir>` earlier in the same compound
@@ -24,7 +24,7 @@ import { homedir } from 'node:os';
 import { resolve } from 'node:path';
 
 const GUARDED = new Set(['commit', 'push']);
-const DOCS = /^docs\//;
+const DOCS = /^(docs|plans)\//;
 
 const input = JSON.parse(readFileSync(0, 'utf8'));
 const command = input.tool_input?.command ?? '';
@@ -78,8 +78,8 @@ const checkCommit = ({ dir, args }, branch) => {
   const outside = [...new Set(changed.filter(path => !DOCS.test(path)))];
   if (outside.length) {
     refuse(
-      'the root checkout on `next` takes docs-only commits, and these tracked changes are outside ' +
-        `docs/: ${outside.join(', ')}. ${worktreeHint}`
+      'the root checkout on `next` takes docs- and plans-only commits, and these tracked changes are outside ' +
+        `docs/ and plans/: ${outside.join(', ')}. ${worktreeHint}`
     );
   }
 };
@@ -90,19 +90,19 @@ const checkPushToNext = ({ dir, args }, branch, isRoot) => {
   if (!isRoot || branch !== 'next' || flags.length || positional.join(' ') !== 'origin next') {
     refuse(
       'a push to `next` is only `git push origin next` from the root checkout on `next`, for ' +
-        `docs-only commits. Anything else goes through a PR. ${worktreeHint}`
+        `docs- and plans-only commits. Anything else goes through a PR. ${worktreeHint}`
     );
   }
   if (git(dir, 'merge-base', '--is-ancestor', 'origin/next', 'HEAD') === null) {
     refuse('HEAD does not contain origin/next. `git pull --ff-only origin next` first, then push.');
   }
   if (lines(git(dir, 'rev-list', '--min-parents=2', 'origin/next..HEAD')).length) {
-    refuse('the commits to push include a merge; push docs-only commits on top of origin/next.');
+    refuse('the commits to push include a merge; push docs- and plans-only commits on top of origin/next.');
   }
   const touched = lines(git(dir, 'log', '--name-only', '--no-renames', '--format=', 'origin/next..HEAD'));
   const outside = [...new Set(touched.filter(path => !DOCS.test(path)))];
   if (outside.length) {
-    refuse(`the commits to push touch files outside docs/: ${outside.join(', ')}. ${worktreeHint}`);
+    refuse(`the commits to push touch files outside docs/ and plans/: ${outside.join(', ')}. ${worktreeHint}`);
   }
 };
 
