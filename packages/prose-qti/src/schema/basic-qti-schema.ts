@@ -2,6 +2,7 @@ import { mathmlNodeSpec } from '@citolab/prose-extensions/mathml';
 import { nodes as basicNodes, marks as basicMarks } from 'prosemirror-schema-basic';
 
 import { qtiLayoutDivNodeSpec } from './qti-layout-div.js';
+import { qtiSharedStimulusNodeSpec } from './qti-shared-stimulus.js';
 
 import type { NodeSpec } from 'prosemirror-model';
 
@@ -26,7 +27,8 @@ function buildImageDomAttrs(attrs: Record<string, unknown>): Record<string, stri
   if (typeof src === 'string' && src.length > 0) domAttrs.src = src;
 
   const alt = attrs.alt;
-  if (typeof alt === 'string' && alt.length > 0) domAttrs.alt = alt;
+  // An empty `alt` is kept: it marks the image as decorative, and QTI requires `alt` on `img`.
+  if (typeof alt === 'string') domAttrs.alt = alt;
 
   const title = attrs.title;
   if (typeof title === 'string' && title.length > 0) domAttrs.title = title;
@@ -101,6 +103,11 @@ export const qtiBasicNodes = {
    * qti-layout-div.ts.
    */
   qtiLayoutDiv: qtiLayoutDivNodeSpec,
+  /*
+   * Same reasoning: author-written, read by the runtime, and dropped on import without a node. See
+   * qti-shared-stimulus.ts.
+   */
+  qtiSharedStimulus: qtiSharedStimulusNodeSpec,
   /*
    * `<math>`, as an inline atom holding the formula's MathML source. Without it every formula in a
    * maths item was dropped on import — ProseMirror skips the elements it has no rule for, so only
