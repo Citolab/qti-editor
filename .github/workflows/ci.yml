@@ -4,9 +4,11 @@ on:
   pull_request:
     branches:
       - main
+      - next
   push:
     branches:
       - main
+      - next
   workflow_dispatch:
     inputs:
       branch:
@@ -15,7 +17,15 @@ on:
         default: 'main'
         type: string
 
+# A newer push to the same PR makes the older run pointless. Never cancel runs on main or next:
+# each push there is a commit someone may need a green result for, and a green push to next is what
+# starts its prerelease (release.yml).
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  # The one check the rulesets require (main and next). It stays named `ci`.
   ci:
     runs-on: ubuntu-latest
     steps:
@@ -44,6 +54,9 @@ jobs:
 
       - name: Lint
         run: pnpm lint:check
+
+      - name: Sync script (main into next)
+        run: bash tools/ci/sync-main-into-next.test.sh
 
       # Runs before the (slow) Playwright install so it fails fast.
       # Must stay after "Build packages": prose-qti resolves prose-extensions
@@ -110,9 +123,15 @@ jobs:
 
       - name: Check for changesets
         run: |
-          if pnpm exec changeset status --since=origin/main; then
+          if pnpm exec changeset status --since=origin/${{ github.base_ref }}; then
             echo "✅ Changeset found."
           else
             echo "⚠️ No changeset found. If this PR changes published package behavior, a maintainer will add one before merging."
             echo "You can optionally add one yourself with: pnpm run changeset"
           fi
+
+      # Hard failure, unlike the advisory step above: a changeset written into .changeset/pre/ is
+      # never released. Only the release bot writes there; its release commits are let through (the
+      # PR next → main carries them all). See the header of tools/changesets/changeset-pre-dir.mjs.
+      - name: No changeset is added under .changeset/pre/
+        run: node tools/changesets/check-changeset-pre-dir.mjs "origin/${{ github.base_ref }}"
