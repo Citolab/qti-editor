@@ -381,7 +381,22 @@ QTI wants a choice identifier unique within the item, but the XSD cannot enforce
 - **Resolution**: `importXmlAsHtml` now returns `Node | null` and only text and CDATA sections become text nodes; comments and processing instructions return `null` and are skipped by their parent's append loop.
 - **Where to look**: `packages/prose-qti/src/components/shared/roundtrip-xml-to-pm.ts` (`importXmlAsHtml`); `roundtrip-xml-to-pm.browser.test.ts` for the comment-between-blocks, comment-inside-a-paragraph, processing-instruction, and CDATA-still-text cases, plus the export-side assertion that the comment text never reappears.
 
-## 33. A table caption is carried and exported, but neither shown nor editable — **open**
+## 33. A table of gaps inside `qti-gap-match-interaction` is moved out of the interaction — **open**
+
+Found on 1EdTech's conformance item `gap-match-example-2.xml` (Q6, in `apps/e2e/stories/fixtures/qti-conformance/`). `qtiGapMatchInteraction` is `qtiPrompt? qtiGapText+ paragraph+`, so the item's `<div><table>` holding the eight `qti-gap`s cannot be placed inside the interaction: the parser closes the interaction and puts the table after it. The exported item has an interaction with gap texts and no gaps, and gaps outside any interaction. This is not new and not about MathML: it happens on `main` too.
+
+- **Test handling**: `apps/e2e/stories/mathml-conformance.browser.test.ts` pins it as `test.fails('keeps the gaps inside the interaction')`, which flips to a failure once the content model admits it.
+- **Fix**: widen the interaction's content to the block content QTI allows there (tables, divs, lists), with `paragraph` still named first so the filler does not change.
+
+## 34. Formulas in interaction text: the edit components show text where the runtime shows MathML — **partly fixed**
+
+`qti-inline-choice`, `qti-hottext` and `qti-gap-text` now hold a `mathml` node. Each renders its content through a `<slot>`, so the formula shows as MathML where it sits. Two places in the edit components copy text instead of nodes:
+
+- The `qti-inline-choice-interaction` trigger showed the correct choice's `textContent` (½ as "12"). **Fixed**: for a choice that holds a `<math>`, it now renders copies of the choice's nodes, as the runtime's trigger does.
+- A filled `qti-gap` in the gap-match edit view labels its chip with the dragged gap text's `textContent` (`CorrectionState.labelOf` returns a string), so a formula chip reads as its digits. **Open**. Fixing it means changing the correction context's label from a string to content, which every drop-target consumer reads.
+- Playwright's text engine does not match the text of a MathML formula (`getByText('a=c')` and a whitespace-tolerant pattern both time out in the runtime iframe), so the Q12 runtime test selects the choice by `identifier`.
+
+## 35. A table caption is carried and exported, but neither shown nor editable — **open**
 
 `tableCaptionSpec` (`packages/prose-extensions/src/prosemirror/html-schema/table-caption.ts`) keeps a `<caption>` as the table node's `caption` attribute and writes it back from `toDOM`. An editor that renders tables with prosemirror-tables' `columnResizing` plugin — ProseKit's `defineTable()` installs it, and so does the example editor — never calls that `toDOM`: its `TableView` builds the `<table>` itself. The caption therefore survives import and export but is not on screen while editing, and there is no UI to change it. Markup inside a caption (`<em>`, a link) is flattened to its text on import; `findUnrepresentableElements` reports each such element (`data.insideSkipped: 'caption'`), so the loss is visible.
 
