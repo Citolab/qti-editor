@@ -1,0 +1,6 @@
+# Paths that cannot change what a VRT screenshot sees. One extended regex per line (`grep -E`).
+# Read by .husky/pre-commit (the VRT gate). Mirrors qti-components' list of the same name.
+^(docs|\.changeset|\.github|\.claude)/
+^tools/(ci|changesets)/
+^apps/site/
+\.mdx?$
