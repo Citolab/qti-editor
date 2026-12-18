@@ -33,7 +33,10 @@ storybook-static
 hosting/*
 
 .claude/*
-.claude/settings.json
+# Shared with the team, as in qti-components: the permission rules and the git guards. Personal
+# rules go in .claude/settings.local.json, which stays ignored.
+!.claude/settings.json
+!.claude/hooks/
 .claude/claude.log
 .claude/claude-error.log
 .claude/claude-debug.log
