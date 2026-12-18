@@ -25,6 +25,7 @@ import { defineText, type TextExtension } from 'prosekit/extensions/text'
 import { tableCaptionSpec } from '../prosemirror/html-schema/index.js'
 import { defineGapCursorParagraph } from './gap-cursor-paragraph.js'
 import { defineList, type ListExtension, type ListOptions } from './list.js'
+import { definePhrasingMarks, type PhrasingMarksExtension } from './phrasing-marks.js'
 import { defineEm, defineStrong, type EmExtension, type StrongExtension } from './strong-em.js'
 import { defineTableBorders } from './table-borders.js'
 import { defineTableClasses } from './table-classes.js'
@@ -196,6 +197,7 @@ export type BasicExtension = Union<
     ImageExtension,
     TableExtension,
     // Marks
+    PhrasingMarksExtension,
     EmExtension,
     StrongExtension,
     // Behaviour
@@ -241,6 +243,8 @@ export function defineBasicExtension(options?: BasicExtensionOptions): BasicExte
     // one writes the caption back (both write an explicit attrs object, so the class still lands).
     defineNodeSpec({ name: 'table', ...tableCaptionSpec }),
     // Marks
+    // Before em/strong: ProseKit ranks a later registration higher. See phrasing-marks.ts.
+    definePhrasingMarks(),
     defineEm(),
     defineStrong(),
     // Behaviour
