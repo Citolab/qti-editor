@@ -26,7 +26,7 @@ import type { DOMOutputSpec, Mark, MarkSpec, TagParseRule } from 'prosemirror-mo
 export const SPAN_PRIORITY = 20;
 
 /** The selectors the span mark parses: one per attribute, so a bare span matches none. */
-export const SPAN_SELECTORS = ['span[class]', 'span[id]', 'span[lang]', 'span[xml\\:lang]'] as const;
+export const SPAN_SELECTORS = ['span[class]', 'span[id]', 'span[lang]', 'span[xml\\:lang]', 'span[title]'] as const;
 
 export const spanMarkSpec = {
   attrs: globalAttrSpecs,

@@ -4,7 +4,7 @@ import { QTI_INLINE_ELEMENTS } from '../../../../schema/qti-inline-elements.js';
 
 import type { DOMOutputSpec, NodeSpec } from 'prosemirror-model';
 
-// `class`, `id`, `lang` and `xml:lang`, in both schemas: see `global-attrs.ts` in prose-extensions.
+// `class`, `id`, `lang`, `xml:lang` and `title`, in both schemas: see `global-attrs.ts` in prose-extensions.
 // A `<div>` of inline content is this paragraph written as a div (`withDivParagraph`).
 export const qtiSimpleAssociableChoiceParagraphNodeSpec: NodeSpec = withGlobalAttrs(
   withDivParagraph(

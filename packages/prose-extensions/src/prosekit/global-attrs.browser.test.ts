@@ -1,5 +1,5 @@
 /**
- * `class`, `id`, `lang` and `xml:lang` on the basic extension's nodes and marks survive parse →
+ * `class`, `id`, `lang`, `xml:lang` and `title` on the basic extension's nodes and marks survive parse →
  * serialise, and ids stay unique while editing.
  *
  * Before, ProseMirror's parser read the tag and nothing else, so `<p class="qti-align-center">` came
@@ -72,7 +72,7 @@ describe('the global attributes survive the basic extension', () => {
     expect(roundtrip('<p>a <span>b</span> <span class="">c</span></p>')).toBe('<p>a b c</p>')
   })
 
-  test('every node and mark of the base that the list names has all four attributes', () => {
+  test('every node and mark of the base that the list names has all five attributes', () => {
     const names = Object.keys(GLOBAL_ATTRS)
     for (const type of ['paragraph', 'heading', 'bullet_list', 'ordered_list', 'list_item', 'image', 'table', 'tableRow', 'tableCell', 'tableHeaderCell']) {
       expect(Object.keys(basicSchema.nodes[type].spec.attrs ?? {}), type).toEqual(expect.arrayContaining(names))

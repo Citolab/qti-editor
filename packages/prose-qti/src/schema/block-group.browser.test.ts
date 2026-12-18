@@ -56,6 +56,7 @@ const BLOCK_GROUP_MEMBERS = [
   // `class` attribute is required, so it is never the filler `defaultType` picks.
   'div',
   'qtiLayoutDiv',
+  'qtiSharedStimulus',
   'qtiRubricBlock',
   // Interactions — the whole point of the group.
   'qtiChoiceInteraction',

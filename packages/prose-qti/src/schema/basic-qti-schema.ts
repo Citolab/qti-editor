@@ -5,10 +5,12 @@ import {
   withDivParagraph,
   withGlobalAttrsOn
 } from '@citolab/prose-extensions/html-schema';
+import { mathmlNodeSpec } from '@citolab/prose-extensions/mathml';
 import { nodes as basicNodes, marks as basicMarks } from 'prosemirror-schema-basic';
 
 import { QTI_INLINE_ELEMENTS } from './qti-inline-elements.js';
 import { qtiLayoutDivNodeSpec } from './qti-layout-div.js';
+import { qtiSharedStimulusNodeSpec } from './qti-shared-stimulus.js';
 
 import type { NodeSpec } from 'prosemirror-model';
 
@@ -33,7 +35,8 @@ function buildImageDomAttrs(attrs: Record<string, unknown>): Record<string, stri
   if (typeof src === 'string' && src.length > 0) domAttrs.src = src;
 
   const alt = attrs.alt;
-  if (typeof alt === 'string' && alt.length > 0) domAttrs.alt = alt;
+  // An empty `alt` is kept: it marks the image as decorative, and QTI requires `alt` on `img`.
+  if (typeof alt === 'string') domAttrs.alt = alt;
 
   const title = attrs.title;
   if (typeof title === 'string' && title.length > 0) domAttrs.title = title;
@@ -75,10 +78,10 @@ const qtiImageNodeSpec: NodeSpec = {
 };
 
 /**
- * prosemirror-schema-basic, extended. Two overrides (`image`, `paragraph`) and two additions
- * (`div`, `qtiLayoutDiv`) — nothing is removed.
+ * prosemirror-schema-basic, extended. Two overrides (`image`, `paragraph`) and four additions
+ * (`div`, `qtiLayoutDiv`, `qtiSharedStimulus`, `mathml`) — nothing is removed.
  *
- * Every node `GLOBAL_ATTR_NODES` names keeps `class`, `id`, `lang` and `xml:lang`
+ * Every node `GLOBAL_ATTR_NODES` names keeps `class`, `id`, `lang`, `xml:lang` and `title`
  * (`@citolab/prose-extensions/html-schema`'s `withGlobalAttrsOn`), the same list and the same
  * attributes `defineBasicExtension()` gives its nodes. `createQtiSchema()` applies it to the lists
  * and tables it adds.
@@ -120,7 +123,19 @@ export const qtiBasicNodes = withGlobalAttrsOn({
    * on import, and every consumer that forgot to add it was silently losing them. See
    * qti-layout-div.ts.
    */
-  qtiLayoutDiv: qtiLayoutDivNodeSpec
+  qtiLayoutDiv: qtiLayoutDivNodeSpec,
+  /*
+   * Same reasoning: author-written, read by the runtime, and dropped on import without a node. See
+   * qti-shared-stimulus.ts.
+   */
+  qtiSharedStimulus: qtiSharedStimulusNodeSpec,
+  /*
+   * `<math>`, as an inline atom holding the formula's MathML source. Without it every formula in a
+   * maths item was dropped on import — ProseMirror skips the elements it has no rule for, so only
+   * the bare digits and operators were left, run together as text. The interaction registry
+   * (`listInteractionSchemaNodeSpecs`) delivers the same spec object, so the ProseKit path has it too.
+   */
+  mathml: mathmlNodeSpec
 });
 
 /**

@@ -8,7 +8,7 @@ import type { DOMOutputSpec, NodeSpec } from 'prosemirror-model';
  * `qtiMatchInteractionTabular` name it directly (`qtiPrompt? qtiSimpleMatchSet{2}`).
  * See "The block group" in schema/create-qti-schema.ts.
  */
-// `class`, `id`, `lang` and `xml:lang`, in both schemas: see `global-attrs.ts` in prose-extensions.
+// `class`, `id`, `lang`, `xml:lang` and `title`, in both schemas: see `global-attrs.ts` in prose-extensions.
 export const qtiSimpleMatchSetNodeSpec: NodeSpec = withGlobalAttrs({
   content: 'qtiSimpleAssociableChoice+',
   parseDOM: [

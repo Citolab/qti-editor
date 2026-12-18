@@ -19,12 +19,12 @@ import type { DOMOutputSpec, NodeSpec } from 'prosemirror-model';
  * paste rescue in `schema/paste-rescue.ts` is what stops such a paragraph reaching the fitter at
  * all; this rule is widened for consistency with the others, and is inert without it.
  */
-// `class`, `id`, `lang` and `xml:lang`, in both schemas: see `global-attrs.ts` in prose-extensions.
+// `class`, `id`, `lang`, `xml:lang` and `title`, in both schemas: see `global-attrs.ts` in prose-extensions.
 // A `<div>` of inline content is this paragraph written as a div (`withDivParagraph`).
 export const qtiPromptParagraphNodeSpec: NodeSpec = withGlobalAttrs(
   withDivParagraph(
     {
-      content: '(text | image)*',
+      content: '(text | image | mathml)*',
       parseDOM: [{ tag: 'p', context: 'qtiPrompt//', priority: 60 }],
       toDOM(): DOMOutputSpec {
         return ['p', 0];

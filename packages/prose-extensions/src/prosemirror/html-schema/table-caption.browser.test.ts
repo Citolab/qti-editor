@@ -73,6 +73,17 @@ describe('a table caption, in defineBasicExtension()', () => {
     expect(table.querySelectorAll('tr')).toHaveLength(2);
   });
 
+  // `defineTableClasses()` also sets the table's `toDOM`; whichever is registered last wins, so a
+  // caption next to a class is the case that shows the order is right.
+  test('is written back next to the table class', () => {
+    const table = serialize(parse(CAPTIONED.replace('<table>', '<table class="qti-bordered">'))).querySelector(
+      'table'
+    )!;
+    expect(table.getAttribute('class')).toBe('qti-bordered');
+    expect(table.firstElementChild?.localName).toBe('caption');
+    expect(table.firstElementChild?.textContent).toBe('Boiling points');
+  });
+
   test('is not invented for a table that has none', () => {
     const doc = parse('<table><tbody><tr><td><p>x</p></td></tr></tbody></table>');
     expect(firstTable(doc).attrs.caption).toBeNull();

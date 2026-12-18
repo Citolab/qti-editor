@@ -30,6 +30,11 @@ Each interaction declares which attributes are its own in `composer/metadata.ts`
 Extended-text has no `correct-response` because there is no correct answer to record; it carries
 `score` alone.
 
+A text entry without a `correct-response` exports the same way. Its `map_response` template scores
+through a `qti-mapping` built from the accepted answers, and with none there is nothing to map
+through — so it contributes no response processing, and only `SCORE` and `MAXSCORE` (from `score`)
+are declared, for a human to award.
+
 ### `correct-response`
 
 One attribute, comma-separated, whatever the interaction's shape. A choice interaction writes
@@ -97,7 +102,7 @@ limitation rather than a bug.
 ## Content attributes
 
 Item content — paragraphs, headings, lists, tables, images, marks, spans, and the prompt and choice
-paragraphs inside interactions — keeps `class`, `id`, `lang` and `xml:lang`, the global attributes
+paragraphs inside interactions — keeps `class`, `id`, `lang`, `xml:lang` and `title`, the global attributes
 QTI 3 gives every content element. They are plain QTI, not authoring attributes: export writes them
 as they are, and nothing strips or reconstructs them.
 
@@ -110,6 +115,34 @@ as they are, and nothing strips or reconstructs them.
 - **Duplicate ids are not repaired.** An imported item with two equal ids exports them that way. The
   editor only clears an id that an edit copies (Enter in the middle of a block, a pasted copy).
 - **A `<span>` without any of the four** carries nothing and is unwrapped on import.
+
+## QTI attributes kept as authored
+
+The other direction: standard QTI attributes the editor does not author, on an element it does model
+— `expected-length` on a text entry, `min-choices` on a choice interaction. An attribute the node
+spec has no slot for is gone after the first save, so the node models it even when nothing edits it.
+
+- **Semantic attributes are kept verbatim.** The node holds the value as written, defaults to `null`
+  ("not written") so a node created in the editor serialises as before, and writes it back
+  unchanged. `qtiAttributes` in `@citolab/prose-qti/components/shared` builds the `attrs`, `parse`
+  and `domAttrs` for a spec; its integers read text that is not an integer as `null`, so nothing is
+  ever written as `"NaN"`.
+- **Spelling-only defaults are not chased.** An attribute whose value is the XSD default —
+  `shuffle="false"`, `fixed="false"`, `min-choices="0"`, `show-hide="show"` — means the same as no
+  attribute. The editor adds no flag to remember that the source spelled it out; a composer that
+  already normalises a default keeps doing so.
+- **A kept constraint must not contradict what the author edits.** An attribute that limits what a
+  candidate may answer is either editable in the attributes panel, or the composer reconciles it
+  with what the author did edit — the correct response, the number of choices — and reports the
+  change as a `ComposerWarning` with code `CONSTRAINT_RECONCILED` (`reconcileKeptConstraint`, also
+  in `components/shared`). Kept but hidden and unreconciled, it can make the authored correct
+  response unreachable.
+- **An attribute that points at something the editor does not keep is not kept either**:
+  `template-identifier` (template declarations are not composed), `string-identifier` (a second
+  response variable). Kept alone, it would reference a variable the saved item no longer declares.
+
+Generic pass-through of `data-*`, `aria-*` and the global attributes is a separate, open question;
+see `plans/qti-attributes-kept-as-authored.md`.
 
 ## Adding an authoring attribute
 

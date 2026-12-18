@@ -29,7 +29,7 @@
     <qti-hottext-interaction max-choices="1" response-identifier="RESPONSE1">
       <div class="qti-margin-s-5 qti-italic">De productiviteit <qti-hottext identifier="ht_daalde">daalde</qti-hottext> aanzienlijk <qti-hottext identifier="ht_door">door</qti-hottext> een <qti-hottext identifier="ht_tekort">tekort</qti-hottext> aan grondstoffen.</div>
     </qti-hottext-interaction>
-    <qti-rubric-block use="scoring" view="scorer" class="qti-rubric-block">
+    <qti-rubric-block use="scoring" view="scorer">
       <qti-content-body>
         <p>
           <strong>Uitleg:</strong> Het woord <em>door</em> geeft in deze zin de oorzaak aan. Het beschrijft waarom de productiviteit daalde, namelijk als gevolg van een tekort aan grondstoffen. De andere woorden beschrijven respectievelijk de handeling (<em>daalde</em>) en de oorzaak zelf (<em>tekort</em>), maar niet het oorzakelijke verband.</p>
@@ -41,7 +41,7 @@
           <div class="qti-padding-s-5 qti-italic">In het <qti-hottext identifier="ht_rapport">rapport</qti-hottext> wordt beschreven hoe de <qti-hottext identifier="ht_analyse">analyse</qti-hottext> tot stand is gekomen.</div>
         </qti-hottext-interaction>
       </div>
-      <qti-rubric-block use="scoring" view="scorer" class="qti-rubric-block">
+      <qti-rubric-block use="scoring" view="scorer">
         <qti-content-body>
           <p>
             <strong>Uitleg:</strong> Het woord <em>analyse</em> fungeert in deze context als synoniem van <em>onderzoek</em>. Een analyse is een vorm van systematisch onderzoek waarbij gegevens worden bestudeerd om tot inzichten te komen. Het woord <em>rapport</em> verwijst alleen naar de uitwerking of het document van een onderzoek, niet naar het onderzoek zelf.</p>
@@ -53,7 +53,7 @@
             <div class="qti-padding-s-5 qti-italic">Een hybride <qti-hottext identifier="ht_werkmodel">werkmodel</qti-hottext> biedt meer <qti-hottext identifier="ht_flexibiliteit">flexibiliteit</qti-hottext> voor <qti-hottext identifier="ht_medewerkers">medewerkers</qti-hottext>.</div>
           </qti-hottext-interaction>
         </div>
-        <qti-rubric-block use="scoring" view="scorer" class="qti-rubric-block">
+        <qti-rubric-block use="scoring" view="scorer">
           <qti-content-body>
             <p>
               <strong>Uitleg:</strong> Het woord <em>flexibiliteit</em> duidt het voordeel van een hybride werkmodel aan. Het benoemt een positieve eigenschap die medewerkers extra mogelijkheden geeft. De andere woorden (<em>werkmodel</em> en <em>medewerkers</em>) zijn neutrale begrippen zonder waardeoordeel en beschrijven geen voordeel.</p>

@@ -69,7 +69,7 @@ The compose handler reads these from the source element to populate the response
 
 ## Content attributes are plain QTI
 
-`class`, `id`, `lang` and `xml:lang` on item content (paragraphs, lists, tables, images, marks,
+`class`, `id`, `lang`, `xml:lang` and `title` on item content (paragraphs, lists, tables, images, marks,
 spans, prompt and choice paragraphs) are not authoring attributes: they are exported as they are.
 `lang` and `xml:lang` are kept apart, so each comes back as the attribute the item used, and an
 element can carry both. The item's own `xml:lang` comes from the export context.

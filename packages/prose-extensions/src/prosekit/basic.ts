@@ -43,6 +43,9 @@ import { defineGapCursorParagraph } from './gap-cursor-paragraph.js'
 import { defineList, type ListExtension, type ListOptions } from './list.js'
 import { definePhrasingMarks, type PhrasingMarksExtension } from './phrasing-marks.js'
 import { defineEm, defineStrong, type EmExtension, type StrongExtension } from './strong-em.js'
+import { defineTableBorders } from './table-borders.js'
+import { defineTableClasses } from './table-classes.js'
+import { defineTableDeletion } from './table-deletion.js'
 
 import type {
   GLOBAL_ATTR_MARKS,
@@ -166,7 +169,8 @@ function defineQtiImage(): ImageExtension {
             if (typeof element === 'string') return { src: null }
             return {
               src: element.getAttribute('src') || null,
-              alt: element.getAttribute('alt') || null,
+              // Not `|| null`: `alt=""` marks the image as decorative and QTI requires `alt` on `img`.
+              alt: element.getAttribute('alt'),
               title: element.getAttribute('title') || null,
               width: element.getAttribute('width') || null,
               height: element.getAttribute('height') || null,
@@ -307,8 +311,6 @@ export function defineBasicExtension(options?: BasicExtensionOptions): BasicExte
     defineTable(),
     // Table's own spec has no priority override, so a plain patch reaches it.
     defineNodeSpec({ name: 'table', group: 'block richtext' }),
-    // `<caption>`, kept as a table attribute — see `table-caption.ts` for why it cannot be a node.
-    defineNodeSpec({ name: 'table', ...tableCaptionSpec }),
     // ProseKit's cell content is 'block+'. `createAndFill()` picks whichever `block`-group node
     // sorts first to fill a new empty cell, and since interaction nodes are also `group: 'block'`,
     // that was not paragraph — every inserted table came out pre-filled with a question. Naming
@@ -316,6 +318,14 @@ export function defineBasicExtension(options?: BasicExtensionOptions): BasicExte
     // interactions stay legal content, same reasoning as `defineQtiDoc` above.
     defineNodeSpec({ name: 'tableCell', content: '(paragraph | block)+' }),
     defineNodeSpec({ name: 'tableHeaderCell', content: '(paragraph | block)+' }),
+    // A class on a table, row or cell survives load → save (`qti-bordered` is how an author asks for
+    // lines); a bordered table's new rows and columns get its lines too.
+    defineTableClasses(),
+    defineTableBorders(),
+    // `<caption>`, kept as a table attribute — see `table-caption.ts` for why it cannot be a node.
+    // After `defineTableClasses()`: both set the table's `toDOM`, the last one wins, and only this
+    // one writes the caption back (both write an explicit attrs object, so the class still lands).
+    defineNodeSpec({ name: 'table', ...tableCaptionSpec }),
     // A div of blocks with a class, id or language that no other rule owns; see `div.ts`. Lowest
     // parse priority, so `qtiLayoutDiv` and every other div rule still wins.
     defineNodeSpec<'div', GlobalAttrs>({ name: 'div', ...divNodeSpec }),
@@ -326,7 +336,7 @@ export function defineBasicExtension(options?: BasicExtensionOptions): BasicExte
     defineStrong(),
     // After em/strong, so it ranks before them: a span is written outside them. See `span.ts`.
     defineMarkSpec<'span', GlobalAttrs>({ name: 'span', ...spanMarkSpec }),
-    // `class`, `id`, `lang` and `xml:lang` on the nodes and marks above whose spec is not ours to
+    // `class`, `id`, `lang`, `xml:lang` and `title` on the nodes and marks above whose spec is not ours to
     // set; the phrasing marks and the span carry them in their specs. See `global-attrs.ts`.
     ...GLOBAL_ATTR_NODE_TYPES.map(type => defineNodeGlobalAttrs(type)),
     ...GLOBAL_ATTR_MARK_TYPES.map(type => defineMarkGlobalAttrs(type)),
@@ -340,5 +350,7 @@ export function defineBasicExtension(options?: BasicExtensionOptions): BasicExte
     // The gap cursor decides where you can type; this decides what typing there produces. See the
     // module note — the default picks whichever textblock sorts first, which is not `paragraph`.
     defineGapCursorParagraph(),
+    // Backspace / Delete on a fully selected table removes it; prosemirror-tables only empties it.
+    defineTableDeletion(),
   ) as BasicExtension
 }

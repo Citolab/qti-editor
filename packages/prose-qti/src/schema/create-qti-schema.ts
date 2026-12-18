@@ -26,8 +26,8 @@ import type { NodeSpec } from 'prosemirror-model';
  *
  * This is the one measured against the regression corpus: with it, a Node roundtrip of every ITEM
  * fixture reproduces the committed snapshots — 16/16 today. The ProseKit path has never been measured
- * against the corpus and does not carry `qtiLayoutDiv`, so building conversion on it would silently
- * drop author layout.
+ * against the corpus. It carries `qtiLayoutDiv` only through `defineQtiBaseNodesExtension()` (in
+ * `defineQtiExtension()`); a ProseKit host composed without it silently drops author layout.
  *
  * ## Why lists and tables are in here
  *
@@ -108,7 +108,7 @@ export function createQtiSchema(options: CreateQtiSchemaOptions = {}): Schema {
 
   const tables = tableNodes({ tableGroup: 'block richtext', cellContent: 'richtext+', cellAttributes: {} });
 
-  // `class`, `id`, `lang` and `xml:lang` on the lists and tables too (`qtiBasicNodes` has them).
+  // `class`, `id`, `lang`, `xml:lang` and `title` on the lists and tables too (`qtiBasicNodes` has them).
   const nodes: Record<string, NodeSpec> = withGlobalAttrsOn({
     ...qtiBasicNodes,
     // tableNodes' cellContent is `richtext+`, so paragraph has to join that group.

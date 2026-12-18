@@ -77,9 +77,9 @@ export function isInlineContentDiv(element: Element, options: DivContentOptions 
 }
 
 /** The selectors the div node parses: one per attribute, so a bare div matches none of them. */
-export const DIV_SELECTORS = ['div[class]', 'div[id]', 'div[lang]', 'div[xml\\:lang]'] as const;
+export const DIV_SELECTORS = ['div[class]', 'div[id]', 'div[lang]', 'div[xml\\:lang]', 'div[title]'] as const;
 
-/** `<div>` of blocks that carries a `class`, `id`, `lang` or `xml:lang`, as a node. */
+/** `<div>` of blocks that carries a `class`, `id`, `lang`, `xml:lang` or `title`, as a node. */
 export const divNodeSpec = {
   group: 'block richtext',
   content: '(paragraph | block)+',
