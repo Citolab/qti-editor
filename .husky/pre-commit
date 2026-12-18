@@ -82,6 +82,29 @@ fi
 # fully unstaged edit stays on disk and `vitest --changed` picks it up — letting an unstaged fix mask
 # a staged bug. With the flag, "changed" and "staged" are the same set. Anything hidden is
 # recoverable from `git stash list`.
+# Visual regression, as in qti-components: every commit that stages something a screenshot could
+# see runs the VRT suite against the committed baselines. CI does not run VRT (it needs the
+# baselines' own platform), so this is the one place a theme or template change meets them before
+# review. Paths that cannot change a screenshot are listed in tools/ci/no-visual-change.txt; a
+# commit that stages only those skips it.
+staged="$(git diff --cached --name-only)"
+no_visual_patterns="$(mktemp)"
+grep -vE '^(#|$)' tools/ci/no-visual-change.txt > "$no_visual_patterns"
+code_staged="$(printf '%s\n' "$staged" | grep -vEf "$no_visual_patterns" || true)"
+rm -f "$no_visual_patterns"
+
+if [ -n "$staged" ] && [ -z "$code_staged" ]; then
+  echo "→ Skipping VRT: only docs, changesets, workflows and markdown are staged."
+else
+  echo "→ Checking VRT screenshots…"
+  if ! pnpm run test:vrt; then
+    echo ""
+    echo "❌ pre-commit: VRT screenshots differ from the baselines."
+    echo "   Check each difference; re-bless only what you verified: pnpm run test:vrt:update"
+    exit 1
+  fi
+fi
+
 echo "🔍 pre-commit: linting and testing staged changes…"
 if ! npx lint-staged --allow-empty --hide-unstaged; then
   echo ""
