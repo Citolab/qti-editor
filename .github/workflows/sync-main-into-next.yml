@@ -12,9 +12,12 @@ name: "Sync: merge main into next"
 #   ancestry and the same changes conflict again at the next sync.
 #
 # The push uses RELEASE_BOT_TOKEN when it exists. A push made with the default GITHUB_TOKEN does not
-# start other workflows, so CI would not run on next after a sync. The version commit that
-# release.yml pushes to main is synced like any other; it is also where a conflict is most likely
-# (package versions and CHANGELOG.md).
+# start other workflows, so CI would not run on next after a sync.
+#
+# The version commit that release.yml pushes to main is the exception to "every push": it says
+# [skip ci], and GitHub starts no push-triggered workflow for it, this one included. release.yml
+# therefore starts this sync itself (workflow_dispatch) as its last step. That commit is also where
+# a conflict is most likely (package versions and CHANGELOG.md).
 
 on:
   push:

@@ -32,6 +32,8 @@ on:
         type: boolean
 
 permissions:
+  # actions: write lets the last step start the main -> next sync (gh workflow run).
+  actions: write
   contents: write
   pull-requests: write
   id-token: write
@@ -240,3 +242,13 @@ jobs:
           # A prerelease (2.0.0-next.1) must not become the repository's "latest release".
           case "$version" in *-*) flags="--prerelease --latest=false" ;; esac
           gh release create "$tag" --title "@citolab/prose-qti ${version}" --notes "$notes" $flags
+
+      # The release commit says [skip ci], and GitHub starts no push-triggered workflow for a push
+      # whose head commit says that, so sync-main-into-next.yml never sees it. Start the sync here.
+      # Only for main: next never syncs back. [skip ci] itself stays, because on next it is what
+      # keeps a release commit from starting CI and, through it, another release run.
+      - name: Sync the release into next
+        if: ${{ !inputs.dry_run && steps.version.outputs.has_changes == 'true' && env.RELEASE_BRANCH == 'main' }}
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+        run: gh workflow run sync-main-into-next.yml --ref main
