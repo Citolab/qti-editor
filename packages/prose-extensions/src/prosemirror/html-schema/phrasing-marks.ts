@@ -1,3 +1,5 @@
+import { withGlobalAttrs } from './global-attrs.js';
+
 import type { Attrs, DOMOutputSpec, Mark, MarkSpec } from 'prosemirror-model';
 
 /**
@@ -37,8 +39,10 @@ import type { Attrs, DOMOutputSpec, Mark, MarkSpec } from 'prosemirror-model';
  *
  * ## Attributes
  *
- * Only the ones the XSD gives the element itself: `cite` on `q`, `dir` on `bdo` and `bdi` (without it
- * `bdo` means nothing), `title` on `bdo`.
+ * The global ones every mark here has (`class`, `id`, `lang`, `xml:lang`; see `global-attrs.ts`),
+ * plus the ones the XSD gives the element itself: `cite` on `q`, `dir` on `bdo` and `bdi` (without it
+ * `bdo` means nothing). `title`, which the XSD also names on `bdo`, is one of the global attributes
+ * every mark has (`global-attrs.ts`).
  */
 
 /** The phrasing elements kept as marks, in schema (nesting) order. */
@@ -67,7 +71,7 @@ export type PhrasingMarkTag = (typeof PHRASING_MARK_TAGS)[number];
 /** The element's own attributes (beyond the global ones) that each mark keeps. */
 const OWN_ATTRS: Partial<Record<PhrasingMarkTag, readonly string[]>> = {
   q: ['cite'],
-  bdo: ['dir', 'title'],
+  bdo: ['dir'],
   bdi: ['dir'],
 };
 
@@ -79,7 +83,7 @@ function phrasingMark(tag: PhrasingMarkTag): MarkSpec {
   const readOwn = (element: HTMLElement): Attrs =>
     Object.fromEntries(own.map(name => [name, element.getAttribute(name) || null]));
 
-  return {
+  return withGlobalAttrs({
     ...(own.length ? { attrs: Object.fromEntries(own.map(name => [name, { default: null, validate: 'string|null' }])) } : {}),
     parseDOM: [
       {
@@ -97,7 +101,7 @@ function phrasingMark(tag: PhrasingMarkTag): MarkSpec {
       }
       return [tag, dom, 0];
     },
-  };
+  });
 }
 
 /**

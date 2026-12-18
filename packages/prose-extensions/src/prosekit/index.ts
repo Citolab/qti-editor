@@ -23,7 +23,15 @@ export {
   toggleTableBorders,
 } from './table-borders.js'
 export {
+  defineMarkGlobalAttrs,
+  defineNodeGlobalAttrs,
+  defineUniqueIds,
+  type MarkGlobalAttrsExtension,
+  type NodeGlobalAttrsExtension,
+} from './global-attrs.js'
+export {
   defineBasicExtension,
   type BasicExtension,
   type BasicExtensionOptions,
+  type SpanExtension,
 } from './basic.js'
