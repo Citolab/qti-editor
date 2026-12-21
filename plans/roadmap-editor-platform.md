@@ -152,7 +152,7 @@ Data and commands, no framework, no ProseKit:
   insert menus; fits ProseKit's `autocomplete`/`menu` primitives directly.
 - **Readable scoring**: "Correct: B — 2 points; C: −1 point", for the panel, the AI editor's notice
   and authors used to Word.
-- **The host API**, written like qti-components' `plans/host-api.md`:
+- **The host API** ([host-api.md](host-api.md), draft), written like qti-components' `plans/host-api.md`:
   - a may/may-not table;
   - **events** `qc-editor-<word>`: notifications past tense (`qc-editor-changed`,
     `qc-editor-selection-changed`, `qc-editor-loaded`, `qc-editor-gaps-found`), requests as verbs
@@ -267,7 +267,7 @@ divider, exported as separate items.
 
 | #  | Phase | Needs | Status |
 | -- | ----- | ----- | ------ |
-| E0 | Agree this direction; draft `plans/host-api.md` here | none | todo |
+| E0 | Agree this direction; the host API draft: [host-api.md](host-api.md) | none | draft written |
 | E1 | L1: attribute table, open registry, `qtiPlugins`/`defineQtiEditor`, returned warnings, exports | E0 | todo |
 | E2 | Scoring S2/S3 on E1 (fixes today's map-response loss) | E1 | todo |
 | E3 | L2: panel, answer/points, insert models; `qc-editor-*` events; hooks | E1 | todo |
