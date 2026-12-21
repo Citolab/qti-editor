@@ -3,6 +3,8 @@
 ## Purpose
 
 This document is the canonical architecture reference for this repository.
+For diagrams of how the pieces fit together today, hosts included, see
+[architecture-overview.md](architecture-overview.md).
 
 Its job is to keep the package structure stable as the codebase grows, especially when new code is scaffolded with AI. Before adding files, use this document to decide:
 

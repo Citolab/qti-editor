@@ -17,6 +17,13 @@ qti-components' `plans/ROADMAP.md`). Updated 2026-12-18.
    manifest (`coverage.json`), from which a script generates the gap stylesheets (P2: what the
    schema drops, and what it keeps but an author cannot edit) and the coverage report (P3).
 
+3. **Scoring, and the attributes we keep** ([roadmap-scoring.md](roadmap-scoring.md)): standard
+   scoring (`match_correct`, `map_response`) generated from the interaction's attributes, never
+   stored; `mapping` in the same codec as `correct-response`; anything else kept verbatim with
+   `scoring="custom"`; richer scoring through an API a host implements (`qti-score-model` is the
+   first provider and stays in its own repository). Kept attributes sorted into categories, item
+   attributes prefixed on the item body.
+
 **Later**
 
 - Unsupported content as a non-editable island (probes P4), once the probes show where it is
@@ -31,6 +38,7 @@ qti-components' `plans/ROADMAP.md`). Updated 2026-12-18.
 | -------------------------------------------------- | ------------------------------------------------------ | --------------- |
 | [roadmap-ai-editor.md](roadmap-ai-editor.md)       | AI edits all QTI; inspect preview with annotations      | todo (A0 next)  |
 | [roadmap-editor-probes.md](roadmap-editor-probes.md) | Per-element stories and real-event tests; the gap view | todo (P0 next)  |
+| [roadmap-scoring.md](roadmap-scoring.md)           | Three scoring cases; categories of kept attributes      | todo (S0 next)  |
 
 ## Plans in this folder
 
