@@ -23,6 +23,13 @@ qti-components' `plans/ROADMAP.md`). Updated 2026-12-18.
    `scoring="custom"`; richer scoring through an API a host implements (`qti-score-model` is the
    first provider and stays in its own repository). Kept attributes sorted into categories, item
    attributes prefixed on the item body.
+4. **The editor as a platform** ([roadmap-editor-platform.md](roadmap-editor-platform.md), draft for
+   discussion): keep "plain ProseMirror + our plugins + import/export" true for anyone (an open
+   interaction registry, one attribute table per node, warnings returned); a headless authoring
+   layer (panel, answer and points, insert menu) with a typed `qc-editor-*` host API; UI the ProseKit
+   way, through a shadcn registry per framework; a `<qc-editor>` drop-in; one example `index.html`
+   per flavour. An item editor; the linear document with `qc-item-divider` is the only multi-item
+   part. Decide the direction first (E0).
 
 **Later**
 
@@ -39,6 +46,7 @@ qti-components' `plans/ROADMAP.md`). Updated 2026-12-18.
 | [roadmap-ai-editor.md](roadmap-ai-editor.md)       | AI edits all QTI; inspect preview with annotations      | todo (A0 next)  |
 | [roadmap-editor-probes.md](roadmap-editor-probes.md) | Per-element stories and real-event tests; the gap view | todo (P0 next)  |
 | [roadmap-scoring.md](roadmap-scoring.md)           | Three scoring cases; categories of kept attributes      | todo (S0 next)  |
+| [roadmap-editor-platform.md](roadmap-editor-platform.md) | Core, headless layer, host API, registry, drop-in, examples | draft (E0 next) |
 
 ## Plans in this folder
 
